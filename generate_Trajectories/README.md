@@ -3,7 +3,7 @@ In this folder, you can pre-generate trajectories of the IBN model. Note that th
 python dependencies: parcels and dependencies (https://github.com/Parcels-code/Parcels), argparse, numpy, math, pytest, datetime, os, unittest, netCDF4, ppft, operator, random, time, matplotlib, pickle, sys, xarray, shutil
 
 ## 1. Generate velocity field, sunshine duration (ssd), radiation and eddies nutrients fields
-- Run `python double_gyre_na_new.py`
+- Run `python double_gyre_na_new.py`  
 Outputs: 
   - `double_gyre_na_eddies_U.nc`, `double_gyre_na_eddies_U.nc`: velocity field
   - `Nut_field_log_phi_na_eddies_alone_max2_min-005_*day*.txt`: eddies nutrient field, day between 0 and 364
