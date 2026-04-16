@@ -4,7 +4,7 @@ library('matlab')
 library('fields')
 library('raster')
 library('zoo')
-setwd("/storage/home/hcoda1/5/pfremont3/p-jweitz3-0/model_double_gyre/variables_extraction")
+
 r <- raster(nrow=3, ncol=3)
 values(r) <- 1:ncell(r)
 s <- raster(nrow=10, ncol=10)
@@ -117,10 +117,8 @@ for (i in 1:12){
     dta1[k] <- mean(dta[r1:r2, c1:c2], na.rm=T)
   }
   
-  #dta[is.na(dta)]<- mean(dta, na.rm=T)
   image(dta1, zlim=c(mn_mld,mx_mld))
   to_pred <- data.frame(la=test0$la[is.na(test0$mld)], lo=test0$lo[is.na(test0$mld)])
-  #test[is.na(test)] <- 1
   obj <- list(x=unique(test0$lo), y=unique(test0$la), z=dta1)
   interpol_lin <- interp.surface.grid(obj = obj, grid = list(x=lons_new, y=lats_new))
   image(interpol_lin$z, zlim=c(round(mn_mld),round(mx_mld)))
