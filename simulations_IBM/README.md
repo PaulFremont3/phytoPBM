@@ -12,7 +12,7 @@ Note: .exe is already provided so you can skip this step
 - Outputs: .txt files above directories and others in the main folder
 
 ## 3. run post analysis: time series
-- run `./run_post_analysis.sh`
+- run `./run_post_an.sh`
 
 ## 4. find value ranges across euler and IBM simulations for maps
 - run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
@@ -21,7 +21,7 @@ Note: .exe is already provided so you can skip this step
   - pdfs of trade offs: `*trade_off*pdf`
 
 ## 5. run post analysis: maps
--  run `./run_post_analysis_images.sh`
+-  run `./run_post_an_images.sh`
 -  Outputs:
   - `.png` in above created directories
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
