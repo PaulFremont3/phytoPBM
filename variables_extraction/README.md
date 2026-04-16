@@ -1,4 +1,4 @@
-This directory allows to extract MLD, temperature and nutrient (NO3) data to our custom grid.
+This directory allows to interpolate MLD, temperature and nutrient (NO3) data to our custom grid and across the year.
 
 ## 1. Interpolate MLD data to the custom grid (mld data file is provided)
 run `sbatch run_MLD_extraction.sbatch`  
@@ -11,3 +11,8 @@ Outputs: `MLD_na_*day*.txt`
 ## 3. Interpolate nitrate and temperature data to custom grid
 - temperature `sbatch run_variables_extraction.sh t A5B7 Temp Temp_field_na2_woa18_ 2`
 - nitrate `sbatch run_variables_extraction.sh n all no3 Nut_field_na2_woa18_ 2`
+- move the files to their respective directories: `mv Temp_field_na2_woa18_*txt ../Temperature/Temp_field_na2_woa18/` and `mv Nut_field_na2_woa18_ ../Nutrients/Nutrients_na2_woa18/`
+
+## 4. Add eddies nutrient to the main field
+- run `sbatch run_add_eddies_nutrients.sbatch na2 max2_min-005 na2`
+- move the files to their directory: `mv Nut_field_log_phi_na_eddies_alone_max2_min-005*txt ../Nutrients/Nutrients_na_eddies_alone_max2_min-005/`
