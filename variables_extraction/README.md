@@ -2,6 +2,8 @@ This directory allows to interpolate MLD, temperature and nutrient (NO3) data to
 
 R dependencies: matlabl, SDMTools, parallel, ncdf4, ncdf4.helpers, fields, raster, zoo
 
+Note: some directories might have to be created (`mkdir`)
+
 ## 1. Interpolate MLD data to the custom grid (mld data file is provided)
 run `sbatch run_MLD_extraction.sbatch`  
 Outputs: `MLD_na_*day*.txt`
