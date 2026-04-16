@@ -4,8 +4,6 @@
 #SBATCH --mem-per-cpu=4G                        # Memory per core
 #SBATCH  --time=06:00:00                        # Duration of the job (Ex: 10 mins)
 #SBATCH -o add_eddies_nutrients-%j.out                        # Combined output and error messages file
-#SBATCH --mail-type=BEGIN,END,FAIL              # Mail preferences
-#SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
 module load r/4.2.1-bio
 Rscript add_eddies_nutrients.R $1 $2 $3
