@@ -25,6 +25,7 @@ Note: .exe is already provided so you can skip this step
 -  Outputs:
   - `.png` in above created directories
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
+- run `python make_maps_scaled.py`, outputs: `*variable*_comparisons.pdf` , for variable in Biomass, CHL, Richness, Shannon, sigma
 
 ## 6. create gifs
 - run `./run_gifs.sh`
