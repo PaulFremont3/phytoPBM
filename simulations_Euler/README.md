@@ -13,6 +13,9 @@ Note: .exe is already provided so you can skip this step
 
 ## 3. run post analysis: time series
 - run `./run_post_an_euler.sh`
+- Outputs:
+  - pdfs of time series: `global_concentrations*pdf`
+  - pdfs of trade offs: `*trade_off*pdf`
 
 ## 4. run post analysis: maps
 -  run `./run_post_an_images_euler.sh`
