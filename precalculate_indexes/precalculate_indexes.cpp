@@ -71,16 +71,7 @@ void write_vector_to_nc(const std::string &filename, const std::vector<int> &dat
     }
 }
 
-//void write_vec_i(string name,const std::vector<int> &veci)
-//{
- // ofstream file;
-  //file.open(name+".txt");
-  //for (int element: veci){
-  //  file << element;
-  //  file << " ";
- // }
-  //file.close();
-//}
+
 
 int main(int argc, char *argv[]) {
 	int n_steps=365;
@@ -111,11 +102,6 @@ int main(int argc, char *argv[]) {
 		    }
 		    string filename="../Trajectories/trajectories"+field+"_"+N_traj+"_set"+setx+"/double_gyre_na_eddies_K1000_key_set"+setx+"_1.0_2M_"+tstep+".nc";
 		    write_vector_to_nc(filename,key_locs);
-		     //write_vec_i(filename, key_locs);
-		    //vec_i test= read_nc_day_i("key", field , N_traj, tstep, "set"+setx, nytraj);
-		    //for (int i=0; i<lat_traj.size(); ++i) {
-		//	cout << test[i] << endl;
-		  //  }
 		}
 	}
 }
