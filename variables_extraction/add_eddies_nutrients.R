@@ -3,7 +3,7 @@ library('SDMTools')
 name <- commandArgs(trailingOnly = T)[1]
 maxnut <- commandArgs(trailingOnly = T)[2]
 name1 <- commandArgs(trailingOnly = T)[3]
-setwd('/home/pfremont/scratch/model_double_gyre/variables_extraction')
+
 eddies_nut_field <- function(vari,maxnut, name, name1){
   lats_new <- linspace(12, 65, 145)
   lons_new <- linspace(-61, -12, 125)
