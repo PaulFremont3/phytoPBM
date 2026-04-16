@@ -6,3 +6,6 @@ Frémont *et al.*, *Discrete biomass representation modulates emergent coexisten
 `git clone https://github.com/PaulFremont3/phytoIBM/`
 
 ### Tutorial
+Follow the `README.md` files of each folder in the following order:
+### 1. generate_Trajectories/: this will generate the velocity, radiation, sunshine duration fields as well as trajectories files for the IBM
+### 2. 
