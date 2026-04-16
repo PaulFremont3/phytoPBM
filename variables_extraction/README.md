@@ -13,6 +13,6 @@ Outputs: `MLD_na_*day*.txt`
 - nitrate `sbatch run_variables_extraction.sh n all no3 Nut_field_na2_woa18_ 2`
 - move the files to their respective directories: `mv Temp_field_na2_woa18_*txt ../Temperature/Temp_field_na2_woa18/` and `mv Nut_field_na2_woa18_ ../Nutrients/Nutrients_na2_woa18/`
 
-## 4. Add eddies nutrient to the main field
+## 4. Add eddies nutrient to the main nutrient field
 - run `sbatch run_add_eddies_nutrients.sbatch na2 max2_min-005 na2`
 - move the files to their directory: `mv Nut_field_log_phi_na_eddies_alone_max2_min-005*txt ../Nutrients/Nutrients_na_eddies_alone_max2_min-005/`
