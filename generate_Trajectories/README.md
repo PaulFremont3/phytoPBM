@@ -13,11 +13,11 @@ Outputs:
 - move Rad and SSD files to their respective folders: `mv Rad*txt ../Radiations` and  `mv SSD*txt ../SSD`
 
 ## 2. Generate trajectories
-- create a directory to store .zarr trajectories: `mkdir traj_zarr/`
+- create a directory to store .zarr trajectories: `mkdir traj_zarr/`  
 - generate 71 sets of 2 million particle trajectories for 1 year.   
   run 71 times `sbatch run_Trajectories_double_gyre_par.sbatch _na_eddies_ 1  2M 1000 setx x` x from 0 to 70  
-  for each run, this will ouput a .zarr directory: `double_gyre_na_eddies_latlon_*setx*_1.0_2M.zarr`  setx from set0 to set70
-Note: practically, to avoid using too much storage, you can generate 5 to 10 .zarr at a time, store as .nc and delete the .zarr (`sbatch run_remove_traj_zarr.sbatch _na_eddies_ 1000 setx 1.0 2M`)
+  for each run, this will ouput a .zarr directory: `double_gyre_na_eddies_latlon_*setx*_1.0_2M.zarr`  setx from set0 to set70  
+Note: practically, to avoid using too much storage, you can generate 5 to 10 .zarr at a time, store as .nc and delete the .zarr (`sbatch run_remove_traj_zarr.sbatch _na_eddies_ 1000 setx 1.0 2M`)  
   
 ## 3. Save trajectories as `.nc` files
 - create a directory to store .nc files: mkdir `traj_nc`
