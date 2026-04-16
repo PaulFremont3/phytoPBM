@@ -16,15 +16,19 @@ Note: .exe is already provided so you can skip this step
 
 ## 4. find value ranges across euler and IBM simulations for maps
 - run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
-- Outputs: pdfs of time series
+- Outputs:
+  - pdfs of time series: `global_concentrations*pdf`
+  - pdfs of trade offs: `*trade_off*pdf`
 
 ## 5. run post analysis: maps
 -  run `./run_post_analysis_images.sh`
--  Outputs: .png in above created directories
+-  Outputs:
+  - `.png` in above created directories
+  - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
 
 ## 6. create gifs
 - run `./run_gifs.sh`
-- Output: gifs
+- Output: gifs: `*variable*_*.gif` for variable in biomass, dominant_species, richness, shannon
 
 ## 7. richness and diversity Euler vs IBM analysis
 - run `sbatch run_plot_modeled_diversity_trade_off.sbatch 10 5 9.8 *variable*` for variable in shannon, richness
