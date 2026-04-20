@@ -2632,7 +2632,7 @@ struct result {
     robin_hood::unordered_map<int, vec_i> p_id_dict;
 };
 
-// fill dictionaries with position of free keys
+// fill dictionaries with position of free keys (this one is obsolete)
 auto pos_mapping(vec_f& lat_trajs, vec_f& lon_trajs,vec_i& free_keys_vec, double step_d, int lenlo0, int lenlt0){
         robin_hood::unordered_map<int, vec_f> lat_dict;
         robin_hood::unordered_map<int, vec_f> lon_dict;
@@ -2667,6 +2667,7 @@ auto pos_mapping(vec_f& lat_trajs, vec_f& lon_trajs,vec_i& free_keys_vec, double
 	return result{lat_dict, lon_dict, pid_dict};
 } 
 
+// fill dictionaries with position of free keys
 auto pos_mapping_bis(vec_f& lat_trajs, vec_f& lon_trajs,vec_i& free_keys_vec, vec_i& keys_vec){
         robin_hood::unordered_map<int, vec_f> lat_dict;
         robin_hood::unordered_map<int, vec_f> lon_dict;
@@ -2710,6 +2711,7 @@ auto pos_mapping_bis(vec_f& lat_trajs, vec_f& lon_trajs,vec_i& free_keys_vec, ve
 //    robin_hood::unordered_map<int, vec_i> p_id_dict;
 //};
 
+// fill dictionaries with position of free keys parallel
 result pos_mapping_parallel(const vec_f& lat_trajs,
                             const vec_f& lon_trajs,
                             const vec_i& free_keys_vec,
