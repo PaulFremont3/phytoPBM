@@ -25,11 +25,17 @@ Note: this step can be skipped: model data provided in the zenodo archive
 - run post analysis for the reference simulation: `sbatch run_Ecological_model_post_analysis_euler.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 9.8 10 0 9`
 
 ## 4. run post analysis: maps
+### 4.1. Full study
 -  run `./run_post_an_images_euler.sh`
 -  Outputs:
   - `.png` in above created directories
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
+### 4.2 Reference simulation
+- run post analysis (maps) for the reference simulation: `sbatch run_Ecological_model_post_analysis_images_dask_euler.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 9.8 10 0 9 78913 87600 1 0 3`
 
 ## 5. create gifs
+### 5.1. Full study
 - run `./run_gifs_euler.sh`
 - Output: gifs: `*variable*_*.gif` for variable in biomass, dominant_species, richness, shannon
+### 5.2 Reference simulation
+- run gifs for the reference simulation: `sbatch run_make_gif_euler.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 9.8 10 0 9 10 3.04 0 0`
