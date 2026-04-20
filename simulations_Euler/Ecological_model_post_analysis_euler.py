@@ -102,11 +102,11 @@ if __name__ == '__main__':
     follow_Z_s=load_vector('follow_Z_s_'+suffix_txt, sep=' ')
 
   #print(follow_B_species)
-  Nc = load_vector('../simulations_10/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Vs = load_vector('Vs_'+num_exp+'.txt', sep=' ')
-  Qs = load_vector('../simulations_10/Qps_'+num_exp+'.txt', sep=' ')
-  mumax = load_vector('../simulations_10/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Topt = load_vector('Topts_'+num_exp+'.txt', sep=' ')
+  Nc = load_vector('../simulations_IBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Vs = load_vector('../simulations_IBM/Vs_'+num_exp+'.txt', sep=' ')
+  Qs = load_vector('../simulations_IBM/Qps_'+num_exp+'.txt', sep=' ')
+  mumax = load_vector('../simulations_IBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Topt = load_vector('../simulations_IBM/Topts_'+num_exp+'.txt', sep=' ')
   #Topts_pos = list(np.linspace(1+273.15, 25+273.15, 10))
   #print(Topts_pos)
   Topts_pos = [271.15+4*i for i in range(10)]
