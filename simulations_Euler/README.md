@@ -8,14 +8,21 @@ Note: .exe is already provided so you can skip this step
 
 ## 2. run simulations
 - create necessary directories for outputs: `mkdir biomass/  chl_matrices/  follow_B/  follow_Z/  im_seq/ richness_im/  shannon/  sigma/  species_matrices/  zoop_matrices/`
+### 2.1. Full study
 - run simulations: `./run_simulations_euler.sh`: longest simulations runs for around 5 days
 - Outputs: .txt files above directories and others in the main folder
+### 2.2 Reference simulation
+- run reference simulation: `sbatch run_double_gyre_ecological_model_north_atlantic_euler.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 9.8 10 0`
+Note: this step can be skipped: model data provided in the zenodo archive
 
 ## 3. run post analysis: time series
+### 3.1. Full study
 - run `./run_post_an_euler.sh`
 - Outputs:
   - pdfs of time series: `global_concentrations*pdf`
   - pdfs of trade offs: `*trade_off*pdf`
+### 3.2 Reference simulation
+- run post analysis for the reference simulation: `sbatch run_Ecological_model_post_analysis_euler.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 9.8 10 0 9`
 
 ## 4. run post analysis: maps
 -  run `./run_post_an_images_euler.sh`
