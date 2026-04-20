@@ -19,7 +19,7 @@ Note: .exe is already provided so you can skip this step
 
 ## 4. find value ranges across euler and IBM simulations for maps
 - run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
-- Outputs: `max_*variable*.txt` for variable in biomass, zoop, chl, sigma, shannon
+- Outputs: `max_*variable*.txt` for variable in biomass, zoop, chl, sigma, shannon  
 Note: this step can be skipped (output files provided) 
 
 ## 5. run post analysis: maps
