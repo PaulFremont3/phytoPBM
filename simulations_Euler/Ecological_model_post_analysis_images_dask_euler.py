@@ -200,11 +200,12 @@ def func(u):
   else:
     zoop_mat=0
     Z_mass_mat=0
-  chl_mat=load_matrix('chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
-  chl_mat=np.array(chl_mat)
-  chl_mat=np.transpose(chl_mat, (1,0))
-  chl_mat=map(sum, chl_mat)
-  chl_mat=np.array(list(chl_mat))
+  
+#chl_mat=load_matrix('chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
+  #chl_mat=np.array(chl_mat)
+  #chl_mat=np.transpose(chl_mat, (1,0))
+  #chl_mat=map(sum, chl_mat)
+  #chl_mat=np.array(list(chl_mat))
   #  print(str(t))
   #perm=np.array(ind_ord)
   #obs_mat=obs_mat[:, perm]
@@ -223,7 +224,7 @@ def func(u):
   Sig_mat=map(lognormal_sigma, obs_mat)
   Sig_mat=np.array(list(Sig_mat))
 
-  Qs= load_vector('../simulations_10/Qps_'+num_exp+'.txt', sep=' ')
+  Qs= load_vector('../simulations_IBM/Qps_'+num_exp+'.txt', sep=' ')
 
   R_mat=map(lambda x: richness(x, Qs, Vref), obs_mat)
   R_mat=np.array(list(R_mat))
@@ -250,7 +251,7 @@ def func(u):
   Shan_mat=S_mat.reshape((lenlof,lenltf))
   snap1=snap.reshape((lenlof,lenltf))
   Ri_mat=R_mat.reshape((lenlof,lenltf))
-  CHL_mass_mat=chl_mat.reshape((lenlof,lenltf))
+  #CHL_mass_mat=chl_mat.reshape((lenlof,lenltf))
   Sig_mat=Sig_mat.reshape((lenlof,lenltf))
   #if gty=='2':
          #       Z_mass_mat=np.transpose(Z_mass_mat)
@@ -259,7 +260,7 @@ def func(u):
   Shan_mat=np.transpose(Shan_mat)
   snap1=np.transpose(snap1)
   Ri_mat=np.transpose(Ri_mat)
-  CHL_mass_mat=np.transpose(CHL_mass_mat)
+  #CHL_mass_mat=np.transpose(CHL_mass_mat)
   Sig_mat=np.transpose(Sig_mat)
 
   
@@ -317,22 +318,22 @@ def func(u):
   plt.close()
 
 
-  col_map=plt.get_cmap('YlGn')
-  fig0,ax=plt.subplots(figsize=(9,10), sharey=True,sharex=True)
+  #col_map=plt.get_cmap('YlGn')
+  #fig0,ax=plt.subplots(figsize=(9,10), sharey=True,sharex=True)
   #B_mass_mat=B_mass_mat[1:lenltf,:]
   #B_mass_mat=B_mass_mat[:,0:(lenlof-1)]
-  ax.imshow(CHL_mass_mat, vmin=0, vmax=vm_c, cmap=col_map)
-  ax.set_xticks(seq_lon_l)
-  ax.set_yticks(seq_lat_l)
+  #ax.imshow(CHL_mass_mat, vmin=0, vmax=vm_c, cmap=col_map)
+  #ax.set_xticks(seq_lon_l)
+  #ax.set_yticks(seq_lat_l)
   #ax.xticks(rotation='vertical')
-  ax.set_xticklabels(x_label_list_l, fontsize=30, rotation='vertical')
-  ax.set_yticklabels(y_label_list_l, fontsize=30)
-  plt.title('CHL (mg/m3) time:'+str(round(t/step,2))+' days', fontsize=30)
-  cbar0=fig0.colorbar(cm.ScalarMappable(norm=matplotlib.colors.Normalize(vmin=0, vmax=vm_c), cmap=col_map), ax=ax)
-  cbar0.ax.tick_params(labelsize=30)
-  plt.tight_layout(rect=[0,0.03,1,0.95])
-  plt.savefig('biomass/chl_'+str(round(t/step,2))+'_'+suff_png)
-  plt.close()
+  #ax.set_xticklabels(x_label_list_l, fontsize=30, rotation='vertical')
+  #ax.set_yticklabels(y_label_list_l, fontsize=30)
+  #plt.title('CHL (mg/m3) time:'+str(round(t/step,2))+' days', fontsize=30)
+  #cbar0=fig0.colorbar(cm.ScalarMappable(norm=matplotlib.colors.Normalize(vmin=0, vmax=vm_c), cmap=col_map), ax=ax)
+  #cbar0.ax.tick_params(labelsize=30)
+  #plt.tight_layout(rect=[0,0.03,1,0.95])
+  #plt.savefig('biomass/chl_'+str(round(t/step,2))+'_'+suff_png)
+  #plt.close()
 
   if gty in gt_list:
     col_map=plt.get_cmap('viridis')
@@ -458,7 +459,9 @@ def func(u):
     #plt.close()  
   if gty=='0' or gty=='1':
     Z_mass_mat=0
-  
+
+    # empty chl mat
+  CHL_mass_mat=np.zeros_like(Shan_mat)
   return B_mass_mat, Ri_mat, Shan_mat,  obs_mat, Z_mass_mat, CHL_mass_mat, Sig_mat, unique_surv
 
 if __name__ == '__main__':
@@ -488,11 +491,11 @@ if __name__ == '__main__':
   suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+'vref'+vref+'_'+nytraj+'_euler.txt'
   suffix_pdf = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+'vref'+vref+'_'+nytraj+'_euler.pdf'
   suffix_png= num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+'vref'+vref+'_'+nytraj+'_euler.png'
-  Nc = load_vector('Nc_'+num_exp+'.txt', sep=' ')
-  Qs= load_vector('../simulations_10/Qps_'+num_exp+'.txt', sep=' ')
-  Vs = load_vector('Vs_'+num_exp+'.txt', sep=' ')
-  mumax = load_vector('mumax_'+num_exp+'.txt', sep=' ')
-  Topt = load_vector('Topts_'+num_exp+'.txt', sep=' ')
+  Nc = load_vector('../simulations_IBM/Nc_'+num_exp+'.txt', sep=' ')
+  Qs= load_vector('../simulations_IBM/Qps_'+num_exp+'.txt', sep=' ')
+  Vs = load_vector('../simulations_IBM/Vs_'+num_exp+'.txt', sep=' ')
+  mumax = load_vector('../simulations_IBM/mumax_'+num_exp+'.txt', sep=' ')
+  Topt = load_vector('../simulations_IBM/Topts_'+num_exp+'.txt', sep=' ')
   Topts_pos = [271.15+4*i for i in range(10)]
   #Topts_pos = list(np.linspace(1+273.15, 25+273.15, 10))
   #Topts_pos = [round(To, 3) for To in Topts_pos]
@@ -549,12 +552,12 @@ if __name__ == '__main__':
     else:
       n_survivors0 = n_survivors
     #vm, vm_z, vm_s, vm_c, vm_sig=find_maxes(suffix_txt, range_years, GT)
-    vm=read_single_float('../simulations_11/max_biomass.txt')
-    vm_z=read_single_float('../simulations_11/max_zoop.txt')
-    vm_s=read_single_float('../simulations_11/max_shannon.txt')
-    vm_sig=read_single_float('../simulations_11/max_sigma.txt')
-    vm_r=read_single_float('../simulations_11/max_richness.txt')
-    vm_c=read_single_float('../simulations_11/max_chl.txt')
+    vm=read_single_float('../simulations_IBM/max_biomass.txt')
+    vm_z=read_single_float('../simulations_IBM/max_zoop.txt')
+    vm_s=read_single_float('../simulations_IBM/max_shannon.txt')
+    vm_sig=read_single_float('../simulations_IBM/max_sigma.txt')
+    vm_r=read_single_float('../simulations_IBM/max_richness.txt')
+    vm_c=read_single_float('../simulations_IBM/max_chl.txt')
 
     argus = [(i, ind_ord, current_palette, season, field, n_survivors0, suffix_txt, suffix_png, GT, cPCA, vm, vm_z, vm_s, vm_c,vm_sig,vm_r, float(vref)) for i in range_years]
     n_cores = int(sys.argv[22]) 
