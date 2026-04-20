@@ -12,8 +12,13 @@ Note: .exe is already provided so you can skip this step
 
 ## 2. run simulations
 - create necessary directories for outputs: `mkdir biomass/  chl_matrices/  follow_B/  follow_Z/  im_seq/ richness_im/  shannon/  sigma/  species_matrices/  zoop_matrices/`
+### 2.1. Full study
 - run simulations: `./run_simulations.sh`: longest simulations runs for around 5 days
-- Outputs: .txt files above directories and others in the main folder
+- Outputs: .txt files in above directories and others in the main folder
+### 2.2. Reference simulation
+- run the reference simulation: `sbatch run_double_gyre_ecological_model_north_atlantic_par.sbatch 5 _na_eddies_K1000 10 _woa18 2M _na2_woa18 _log_phi_na2_eddies_max2_min-005 1 1 1 100 170000.0 1 5 9.8 10 1.0`
+- Outputs: .txt files in above directories and others in the main folder  
+Note: this step can be skipped (output files provided in the zenodo archive)
 
 ## 3. run post analysis: time series
 - run `./run_post_an.sh`
