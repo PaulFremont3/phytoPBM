@@ -2,6 +2,10 @@ This directory is to run and post process IBM simulations (post analysis steps a
 
 c++ dependencies: gcc/11.3.0, netcdf-cxx/gcc/11.3.0/, openmpi/gcc/11.3.0/zen2/, fstream, vector, cstdlib, iostream, map, algorithm, iterator, cstring, string, set, omp.h, cmath, netcdf, chrono, iostream, sstream, mpi.h, robin_hood.h
 
+For each point below, the tutorial describes first the procedure for 
+- running the full analysis (in this case you need to run all the simualtions to have all outputs)
+- a single referencesimulation example for which the data is provided in the zenodo archive
+
 ## 1. Compile the c++ main code
 run `make`  (Makefile is provided)
 Note: .exe is already provided so you can skip this step
