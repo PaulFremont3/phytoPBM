@@ -13,12 +13,14 @@ Note: .exe is already provided so you can skip this step
 
 ## 3. run post analysis: time series
 - run `./run_post_an.sh`
-
-## 4. find value ranges across euler and IBM simulations for maps
-- run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
 - Outputs:
   - pdfs of time series: `global_concentrations*pdf`
   - pdfs of trade offs: `*trade_off*pdf`
+
+## 4. find value ranges across euler and IBM simulations for maps
+- run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
+- Outputs: `max_*variable*.txt` for variable in biomass, zoop, chl, sigma, shannon
+Note: this step can be skipped (output files provided) 
 
 ## 5. run post analysis: maps
 -  run `./run_post_an_images.sh`
