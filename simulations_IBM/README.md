@@ -10,7 +10,7 @@ For each point below, the tutorial describes first the procedure for
 run `make`  (Makefile is provided)
 Note: .exe is already provided so you can skip this step
 
-## 2. run simulations
+## 2. Run simulations
 - create necessary directories for outputs: `mkdir biomass/  chl_matrices/  follow_B/  follow_Z/  im_seq/ richness_im/  shannon/  sigma/  species_matrices/  zoop_matrices/`
 ### 2.1. Full study
 - run simulations: `./run_simulations.sh`: longest simulations runs for around 5 days
@@ -20,28 +20,37 @@ Note: .exe is already provided so you can skip this step
 - Outputs: .txt files in above directories and others in the main folder  
 Note: this step can be skipped (output files provided in the zenodo archive)
 
-## 3. run post analysis: time series
+## 3. Run post analysis: time series
+### 3.1. Full study
 - run `./run_post_an.sh`
 - Outputs:
   - pdfs of time series: `global_concentrations*pdf`
   - pdfs of trade offs: `*trade_off*pdf`
+### 3.2. Reference simulation
+- run the post analysis for the reference simulation: `sbatch run_Ecological_model_post_analysis.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 10 1.0 9`
 
-## 4. find value ranges across euler and IBM simulations for maps
+## 4. Find value ranges across euler and IBM simulations for maps
 - run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
 - Outputs: `max_*variable*.txt` for variable in biomass, zoop, chl, sigma, shannon  
 Note: this step can be skipped (output files provided) 
 
-## 5. run post analysis: maps
+## 5. Run post analysis: maps
+### 5.1. Full study
 -  run `./run_post_an_images.sh`
 -  Outputs:
   - `.png` in above created directories
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
 - run `python make_maps_scaled.py`, outputs: `*variable*_comparisons.pdf` , for variable in Biomass, CHL, Richness, Shannon, sigma
+### 5.2. Reference simulation
+- run the post analysis (maps) for the reference simulation: `sbatch run_Ecological_model_post_analysis_images_dask.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 $vref 1.0 9 78913 87600 1 0 3`
 
-## 6. create gifs
+## 6. Generate gifs
+### 6.1. Full study
 - run `./run_gifs.sh`
 - Output: gifs: `*variable*_*.gif` for variable in biomass, dominant_species, richness, shannon
+### 6.2. Reference simulation
+- Generate gifs for the reference simulation: `sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 10 1.0 9 10 3.04 0 0`
 
-## 7. richness and diversity Euler vs IBM analysis
+## 7. Richness and diversity Euler vs IBM analysis (full study only)
 - run `sbatch run_plot_modeled_diversity_trade_off.sbatch 10 5 9.8 *variable*` for variable in shannon, richness
 - Outputs: pdf files `modeled_*pdf`
