@@ -1,4 +1,4 @@
-// Written by Paul Fremont, not to distribute, share, publish (including modified versions), or use for publication
+// Written by Paul Fremont
 #include <fstream>
 #include <vector>
 #include <cstdlib>
@@ -15,8 +15,6 @@
 #include <set>
 #include <netcdf>
 #include <unordered_set>
-//#include <netcdf.h>
-//#include <netcdf_par.h>
 #include "functions_growth.h"
 using namespace std;
 using namespace netCDF;
@@ -93,11 +91,13 @@ vector<double> linspace(T start_in, T end_in, int num_in)
   return linspaced;
 }
 
+// light limitation function
 double F(double y, double t){
   double u=sqrt(pow(y,2)+pow(t,2))-t*log((t+sqrt(pow(y,2)+pow(t,2)))/y);
   return u; 
 }
 
+// open nutrient file
 vec choose_nut(string season,string nut_field, string t)
 { 
   string nut_file="../Nutrients/Nutrients"+nut_field+season+"/Nut_field"+nut_field+season+"_"+t+".txt";
@@ -105,6 +105,8 @@ vec choose_nut(string season,string nut_field, string t)
   vec nut_vec = read_file(N_file);
   return nut_vec;
 }
+
+// open temperature file
 vec choose_temp(string field_t, string t)
 {
   string temp_file="../Temperature/Temp_field"+field_t+"/Temp_field"+field_t+"_"+t+".txt";
@@ -112,6 +114,7 @@ vec choose_temp(string field_t, string t)
   vec temp_vec = read_file(T_file);
   return temp_vec;
 }
+// open radiation file
 vec choose_rad(string t)
 {
   string rad_file="../Radiations/Rad_field_na_season1year/Rad_field_na_season1year_"+t+".txt";
@@ -119,6 +122,7 @@ vec choose_rad(string t)
   vec rad_vec = read_file(R_file);
   return rad_vec;
 }
+// open ssd file
 vec choose_ssd(string t)
 {
   string ssd_file="../SSD/SSD_field_na_season1year/SSD_field_na_season1year_"+t+".txt";
@@ -126,6 +130,7 @@ vec choose_ssd(string t)
   vec ssd_vec = read_file(S_file);
   return ssd_vec;
 }
+// open MLD file
 vec choose_mld(string t)
 {
   string mld_file="../MLD/MLD_na_"+t+".txt";
@@ -134,6 +139,7 @@ vec choose_mld(string t)
   return mld_vec;
 }
 
+// obsolete
 vec choose_pos(string type,string field, string N_traj, string t, string set)
 {
   string pos_file="../Trajectories/trajectories"+field+"_"+N_traj+"_"+set+"/double_gyre"+field+"_"+type+"_"+t+"_"+set+".txt";
@@ -144,7 +150,7 @@ vec choose_pos(string type,string field, string N_traj, string t, string set)
 }
 
 
-// Function to read trajectory data
+// Function to read trajectory data (large single nc file)
 void read_trajectory_file(const std::string &field, const std::string & N_traj, const std::string &t,
                           std::vector<float> &lat_traj,
                           std::vector<float> &lon_traj,
@@ -188,6 +194,8 @@ void read_trajectory_file(const std::string &field, const std::string & N_traj, 
         throw; // rethrow to handle higher up if needed
     }
 }
+
+// open small nc trajectory file
 vec read_nc_day(string type,string field, string N_traj, string t, string set, string ny){
   string pos_file="../Trajectories/trajectories"+field+"_"+N_traj+"_"+set+"/double_gyre"+field+"_"+type+"_"+set+"_"+ny+"_"+N_traj+"_"+t+".nc";
   //cout << pos_file << '\n';
@@ -203,7 +211,7 @@ vec read_nc_day(string type,string field, string N_traj, string t, string set, s
   vec dataOut(begin(dataIn), end(dataIn));
   return dataOut;
 }
-  //
+  // open small nc trajectory file (key)
 vec_i read_nc_day_i(string type,string field, string N_traj, string t, string set, string ny){
   string pos_file="../Trajectories/trajectories"+field+"_"+N_traj+"_"+set+"/double_gyre"+field+"_"+type+"_"+set+"_"+ny+"_"+N_traj+"_"+t+".nc";
   static const int NY = 2000000;
@@ -218,6 +226,7 @@ vec_i read_nc_day_i(string type,string field, string N_traj, string t, string se
 }
 
 
+//obsolete
 // ---------- Reading functions ----------
 void read_nc_day_into(const std::string& type,
                       float* dest, int ncid)
@@ -273,6 +282,7 @@ void read_nc_day_into(const std::string& type,
 //    dataFile.close();
 //}
 
+//obsolete
 void read_nc_day_i_into(const std::string& type,
                         int* dest, int ncid)
 {
@@ -324,6 +334,7 @@ void read_nc_day_i_into(const std::string& type,
 //    dataFile.close();
 //}
 //
+//obsolete
 void load_trajectories_parallel(int tot_trajs,
                                 size_t block_size,
                                 const std::string& field,
@@ -433,6 +444,7 @@ void load_trajectories_parallel(int tot_trajs,
 //    }
 //}
 
+//obsolete
 // MPI-aware function to read a NetCDF float variable into memory
 void read_nc_day_into_par(int ncid,
                           const std::string& varname,
@@ -457,6 +469,7 @@ void read_nc_day_into_par(int ncid,
     }
 }
 
+//obsolete
 // ---------------------------------------------------------------------------
 // MPI-aware function to read a NetCDF int variable into memory
 void read_nc_day_i_into_par(int ncid,
@@ -481,6 +494,7 @@ void read_nc_day_i_into_par(int ncid,
     }
 }
 
+//obsolete
 void load_trajectories_parallel_mpi(int tot_trajs,
                                     size_t block_size,
                                     const std::string& field,
@@ -594,6 +608,7 @@ void load_trajectories_parallel_mpi(int tot_trajs,
 //    }
 //}
 
+// quotas
 auto Qn_diatom(double V){
   double Qn=pow(10, -0.541 + 0.811*log10(V));
   Qn=Qn*pow(10,-6);
@@ -619,6 +634,7 @@ auto Qn_cyano(double V){
 }
 
 
+// construct Phytoplankton matrix vector
 auto construct_P_mat_vec(int lenlat, int lenlon,vec_i& ke_vec, vec& B_vec,vec& Z_vec,vec& chl_vec, double step)
 {
   int size_vec= lenlat*lenlon;
@@ -676,6 +692,7 @@ auto construct_P_mat_vec(int lenlat, int lenlon,vec_i& ke_vec, vec& B_vec,vec& Z
   return output_P_mat{P_mat_v, Z_mat_v, NP_mat_v, chl_mat_v};
 }
 
+// construct environmental vector
 auto construct_env_vecs(int t,int n_species_tot,int lenlat1, int lenlon1 , vec_i& ke_vec, vec_i& sp_id_vec,vec& lat_vec,vec& lon_vec, vec& B_vec,vec& chl_vec ,double step, double step0,double step1, vec& P_mat_v,vec& Z_mat_v,vec& CHL_mat_vec, vec_i& NP_mat_v ,vec& Nut_vec, vec& Temp_vec, vec& Rad_vec, vec& SSD_vec, vec& MLD_vec, robin_hood::unordered_map<int, vec> &species_map,  robin_hood::unordered_map<int, vec> &follow_B_species, robin_hood::unordered_map<int, vec> &follow_B_species_s , robin_hood::unordered_map<int, vec> &follow_B_species_n, robin_hood::unordered_map<int, robin_hood::unordered_map<int, vec>> &follow_B_species_transects,robin_hood::unordered_set<int> indexes_transects_set,robin_hood::unordered_map<int,int>& transects_mapping,vec &follow_B, vec& Zo_vec, vec &follow_Z, vec &follow_Z_n, vec &follow_Z_s, robin_hood::unordered_map<int, robin_hood::unordered_map<int, vec>> &follow_Z_transects)
 {
   int n_B = B_vec.size();
@@ -820,6 +837,7 @@ auto construct_env_vecs(int t,int n_species_tot,int lenlat1, int lenlon1 , vec_i
   return output_env{P_vec, Z_vec,chl_t_vec,N_vec, T_vec, Rad_vec,R_vec, S_vec, M_vec, NK_vec , sum_NK, sum_N};
 }
 
+// find control mus (species with max effective growth rate at given keys)
 auto find_control_mus(vec_i& ip, vec_i& ke_vec, vec& mu_max_vec, vec& T_deps, vec& L_deps,vec& N_deps,vec& Nc_deps, vec& To_vec){
   //map<string, double> control_mus;
   //map<string, double> control_Ncs;
@@ -894,8 +912,11 @@ auto find_control_mus(vec_i& ip, vec_i& ke_vec, vec& mu_max_vec, vec& T_deps, ve
 
 //	return GRs;
 //}
+
+// growth output structure
 struct output_growth{vec repro_mu;vec_i repro_sp_id;vec repro_Nc;vec repro_B; vec repro_chl;vec repro_Z;vec repro_To;vec_i deaths;vec lt_rep;vec lo_rep;vec_i p_id_rep;vec_i ke_rep; robin_hood::unordered_map<int, double> Ztr_dict;};
 
+// growth function
 output_growth growth(int& t, int lenlo0, int lenlt0,int step_phy,vec_i ke_unique,double& n_species_tot,int& n_B, int& L_lim,int& SS_lim,double tauT, double AT, double TN, double BT, double bT, double d,double g,double c_z,double d_z,double d_z2,double kz ,double Kc,double e_w,double e_p, double theta_max,double dt_bio,double const thresh_dup, double const thresh_death,vec& T_vec, vec& To_vec, vec& NK_vec, vec& S_vec, vec& M_vec, vec& R_vec, vec_i& sp_id_vec, vec& mu_max_vec,vec& alpha_all, vec& P_vec,vec& Z_vec,vec& Zo_vec,vec& chl_t_vec ,vec& Nc_vec, vec& N_vec, vec& B_vec,vec& chl_vec, vec& lt_vec, vec& lo_vec, vec_i& p_id_vec, vec_i& ke_vec ,vec_i& NP_mat_vec ,int Trsprt, int CC, double step0,string GT, double volume_reference, vec Qns_all)
 {
   vec repro_mu;
@@ -1808,6 +1829,8 @@ output_growth run_parallel_growth(
     return merged_output;
 }
 
+
+/// reboot trajectories function (every year of the simulation) => find a close trajectory to each particle at t=0 (trajectories are for 1 year only)
 auto reboot_trajectories(
 		int t, int lenlo0, int lenlt0,
 		vec_i &free_keys,vec_i& ke_vec,vec_i &p_id_vec,vec &lt_vec, vec &lo_vec, 
@@ -1886,6 +1909,7 @@ auto reboot_trajectories(
   return failed_reboot;  
 }
 
+// reboot trajectories function parallel
 std::vector<int> reboot_trajectories_parallel(
     int t, int lenlo0, int lenlt0,
     vec_i &free_keys, vec_i &ke_vec, vec_i &p_id_vec,
@@ -2045,6 +2069,7 @@ std::vector<int> reboot_trajectories_parallel(
 //}
 
 
+// find reprodcution position: finds a new trajectory when a particle is dividing
 auto find_reproduction_pos(int kea,double ltr, double lor, vec_f& latits, vec_f& longis, vec_i& index_vec){
   int fk = -1;
   int N_free=latits.size();
@@ -2129,7 +2154,7 @@ auto find_reproduction_pos(int kea,double ltr, double lor, vec_f& latits, vec_f&
   return result{fk, index, found, disto0, found0};
 }
 
-
+// reproduction: particle division when duplication treshold is reached
 auto reproduction(int N_repro, robin_hood::unordered_map<int, vec_f> &lat_dict, robin_hood::unordered_map<int, vec_f> &lon_dict, robin_hood::unordered_map<int, vec_i> &pid_dict, vec& lt_rep, vec& lo_rep, vec_i& ke_rep, vec_i& p_id_rep, vec_i& free_keys, const int n_trajs_tot)
 {
   vec repro_lt;
@@ -2275,6 +2300,7 @@ auto reproduction(int N_repro, robin_hood::unordered_map<int, vec_f> &lat_dict, 
 
 //}
 
+// deaths (remove dying particles)
 void deaths_update(vec_i& deaths, vec_i &free_keys, vec &mu_max_vec, vec &B_vec, vec &chl_vec,vec &Nc_vec,vec_i &p_id_vec, vec_i &sp_id_vec, vec &lt_vec, vec &lo_vec, vec &To_vec, vec &Zo_vec, vec_i &ke_vec, string GT)
 {
   //sort( begin(to_rem), end(to_rem) );
@@ -2334,6 +2360,7 @@ void deaths_update(vec_i& deaths, vec_i &free_keys, vec &mu_max_vec, vec &B_vec,
 
 }
 
+// remove trajectories for which the reboot failed
 void reboot_fail_update(vec_i& reboot_fail, vec &mu_max_vec, vec &B_vec,  vec &chl_vec,vec &Nc_vec,vec_i &p_id_vec, vec_i &sp_id_vec, vec &lt_vec, vec &lo_vec, vec &To_vec,vec &P_vec,vec &N_vec,vec &NK_vec,vec &T_vec ,vec &R_vec, vec &S_vec, vec &M_vec,vec_i &ke_vec, vec &Zo_vec, string GT)
 {
   //int c = 0;
@@ -2421,7 +2448,7 @@ void reboot_fail_update(vec_i& reboot_fail, vec &mu_max_vec, vec &B_vec,  vec &c
   }
 }
 
-
+// update main vectors after reproduction update
 int reproduction_update(vec_i& failed_repros,vec_i &free_keys, vec &mu_max_vec, vec &B_vec,  vec &chl_vec,vec &Zo_vec,vec_i &ke_vec, vec &Nc_vec, vec_i &p_id_vec,vec_i &sp_id_vec, vec &lt_vec, vec &lo_vec, vec &To_vec, vec_i deaths,vec &repro_mu, vec &repro_Nc,vec &repro_B, vec &repro_chl,vec &repro_Zo, vec_i& repro_p_id_child, vec_i& repro_sp_id, vec& repro_lt, vec& repro_lo, vec &repro_To,vec_i& ke_rep,vec_i& to_remove, string GT)
 {
   sort( begin(to_remove), end(to_remove) );
@@ -2605,6 +2632,7 @@ struct result {
     robin_hood::unordered_map<int, vec_i> p_id_dict;
 };
 
+// fill dictionaries with position of free keys
 auto pos_mapping(vec_f& lat_trajs, vec_f& lon_trajs,vec_i& free_keys_vec, double step_d, int lenlo0, int lenlt0){
         robin_hood::unordered_map<int, vec_f> lat_dict;
         robin_hood::unordered_map<int, vec_f> lon_dict;
@@ -2813,7 +2841,7 @@ result pos_mapping_mpi(const std::vector<float>& lat_trajs,
     return out; // only valid at rank 0
 }
 
-
+// update particles position (advection+ diffusion) + calculate flows between gyres
 void updating_positions(int n_update,vec_i &p_id_vec,vec &lt_vec, vec &lo_vec,vec& B_vec,vec_i& ke_vec, vec_f& lat_traj, vec_f& lon_traj, vec_i& ke_traj, vec &flows1,vec &flows2,vec &flows3,vec &flows4,vec &flows1_p,vec &flows2_p,vec &flows3_p,vec &flows4_p)
 {
   double flow1=0;
@@ -2892,7 +2920,7 @@ robin_hood::unordered_map<int, vec> initiate_follow_B_species(int n_species_tot,
   return follow_B_species;
 }
 
-
+// followed particles updating dictionaries
 void follow_particles_update(vec &alives_pid,vec &alives, robin_hood::unordered_map<int, vec> &follow_part_lat, robin_hood::unordered_map<int, vec> &follow_part_lon, robin_hood::unordered_map<int, vec> &follow_part_sp, robin_hood::unordered_map<int, vec> &follow_part_pid, vec_i& deaths, vec_i& repro_p_id_parents, vec_i& repro_p_id_child, vec& repro_lt, vec& repro_lo, vec_i& repro_sp_id, vec& lt_rep, vec& lt_vec, vec& lo_vec, vec_i& sp_id_vec, vec_i& p_id_vec,vec_i& p_id_vec_copy, int t, const int n_trajs_tot)
 {
   //vec_i alives_copy = alives;
@@ -3017,6 +3045,7 @@ void write_follow_B_species(string name, string suffix, robin_hood::unordered_ma
    file1.close();
 }
 
+// redistribute zoop biomass from a dying particle to neighbor particles
 void redistribute_zoo(vec& Zo_vec, robin_hood::unordered_map<int, double> &Ztr_dict, vec_i &ke_vec, vec_i &NP_mat_vec)
 {
   int counter = 0;
