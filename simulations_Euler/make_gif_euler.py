@@ -29,21 +29,22 @@ ny=str(sys.argv[11])
 CC=str(sys.argv[12])
 GT=str(sys.argv[13])
 GR=str(sys.argv[14])
-vref=str(int(sys.argv[15]))
-nytraj=str(sys.argv[16])
-n_years=str(sys.argv[17])
-n_years_end = str(sys.argv[18])
-offset=float(sys.argv[19])
-pcaplot=str(sys.argv[20])
-add_title=str(sys.argv[21])
+dz2=str(sys.argv[15])
+vref=str(int(sys.argv[16]))
+t_type=str(sys.argv[17])
+n_years=str(sys.argv[18])
+n_years_end = str(sys.argv[19])
+offset=float(sys.argv[20])
+pcaplot=str(sys.argv[21])
+add_title=str(sys.argv[22])
 n_years0=int(n_years)
 n_years1=int(n_years_end)
 n_steps=365*(n_years1-n_years0)*4-2
-suffix_png='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+'vref'+vref+'_'+nytraj+'_euler.png'
-suffix_gif='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+'vref'+vref+'_'+nytraj+'_euler.gif'
+suffix_png='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_'+'vref'+vref+'_'+t_type+'_euler.png'
+suffix_gif='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_'+'vref'+vref+'_'+t_type+'_euler.gif'
 
 if add_title!='0':
-  suffix_gif0='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_'+nytraj+'_'+add_title+'._eulergif'
+  suffix_gif0='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_'+t_type+'_'+add_title+'._eulergif'
 else:
   suffix_gif0=suffix_gif
 
