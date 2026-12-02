@@ -5,8 +5,6 @@
 #SBATCH  --time=00:30:00                        # Duration of the job (Ex: 10 mins)
 #SBATCH -p standard
 #SBATCH -o run_Ecological_model_post_analysis-%j.out                        # Combined output and error messages file
-#SBATCH --mail-type=BEGIN,END,FAIL              # Mail preferences
-#SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
  
 python Ecological_model_post_analysis.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20}
