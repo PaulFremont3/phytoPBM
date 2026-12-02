@@ -16,7 +16,7 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 #export HDF5_DISABLE_ERROR_STACK=2
 
 #g++ double_gyre_ecological_model_north_atlantic.cpp -o double_gyre_ecological_model_north_atlantic.exe -lnetcdf_c++4 
-./double_gyre_ecological_model_north_atlantic.exe $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18}
+./double_gyre_ecological_model_north_atlantic.exe $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21} ${22}
 # $1 seed;
 # $2 velocity field;
 # $3 number of years;
@@ -32,6 +32,11 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 # $13 0:carrying capacity=N or 1:carrying capacity corrected ;
 # $14 Grazing type;0= no grazing, 1=phytoplankton approximation; 2=generalist grazer lokta volterra; 4=generalist grazer holling type II; 5=generalist grazer holling type III;
 # $15 grazing rate
-# $16 volume of reference for particle death
-# $17 number of years trajectories have been computed
-# $18 number of files of traj to use (decides whether it will run openMP)
+# $16 dz2
+# $17 volume of reference for particle death
+# $18 number of years trajectories have been computed
+# $19 number of files of traj to use (decides whether it will run openMP)
+# $20 initial biomass for ech species
+# $21 offset to start simulation (in days)
+# $22 record traj or no (1 or 0)
+
