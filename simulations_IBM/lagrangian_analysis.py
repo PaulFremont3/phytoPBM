@@ -25,7 +25,6 @@ def load_obj(name ):
 def load_matrix(name, sep):
     with open(name, 'r') as f:
         l = [[float(num) for num in line.rstrip().split(sep)] for line in f]
-        #l = [[float(num) for num in line.rstrip().split(sep)] for _, line in zip(range(1000), f)]
     f.close()
     return(l)
 def load_vector(name, sep):
@@ -67,11 +66,7 @@ def weighted_std(x, w):
 
 def make_figure(mean_X, color_set, label, mi, mx):
     fig, ax = plt.subplots(figsize=(9, 10), dpi=100)
-
-    #im = ax.pcolormesh(mean_X,cmap=color_set,shading='auto', vmin=mi, vmax=mx)
     ax.imshow(mean_X, cmap=color_set, vmin=mi, vmax=mx)
-    #cbar = fig.colorbar(im, ax=ax)
-    #cbar.set_label(label, fontsize=20)
     
     ax.set_xticks(seq_lon)
     ax.set_yticks(seq_lat)
@@ -149,8 +144,7 @@ if __name__ == '__main__':
   
   seq_lat=[2*(6+i)*73/54 for i in np.linspace(0, 40, 5)]
   seq_lon=[2*(2+i)*63/(62-10) for i in np.linspace(0, 40, 5)]
-  #seq_lat=[(4+i)*145/54 for i in np.linspace(0, 40, 5)]
-  #seq_lon=[(2+i)*125/(62-10) for i in np.linspace(0, 40, 5)]
+
   x_label_list = ['60°W', '50°W' ,'40°W', '30°W', '20°W']
   y_label_list = ['20°N', '30°N' ,'40°N', '50°N', '60°N']
   mumax = load_vector('mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
@@ -185,7 +179,6 @@ if __name__ == '__main__':
     blues=sns.color_palette("Blues", round(n_sp/(0.75)))
     reds=sns.color_palette("Reds", round(n_sp/(0.75)))
     purples=sns.color_palette("Purples", round(n_sp/(0.75)))
-    #current_palette =sns.color_palette("Greens", n_sp)+ sns.color_palette("Blues", n_sp)+sns.color_palette("Reds", n_sp)+ sns.color_palette("Purples", n_sp)
     current_palette = greens[(len(greens)-1-n_sp):(len(greens)-1)] + blues[(len(greens)-1-n_sp):(len(greens)-1)] + reds[(len(greens)-1-n_sp):(len(greens)-1)] + purples[(len(greens)-1-n_sp):(len(greens)-1)]
 
     n_grid=145*125
@@ -202,7 +195,6 @@ if __name__ == '__main__':
         Nut_field[:,j]=Nut
 
         Ri=load_vector('../Radiations/Rad_field_na_season1year/Rad_field_na_season1year_'+str(j)+'.txt', ' ')
-        #Ri=np.array(Ri).reshape((145, 125), order='F')
         Rad_field[:,j]=Ri
 
         if j<364:
@@ -345,71 +337,11 @@ if __name__ == '__main__':
 
         for i in range(11):
             month = (start_month + i) % 12
-        #print(start_month, type(start_month), flush=True)
-        #print(month, type(month), flush=True)
+
         # number of days from trajectory start to the start of this month
             offset = (month_start[month] - month_start[start_month]) % 365
 
             if len(follow_part_lat[n]) >= offset + tscale:
-        #if len(follow_part_lat[n])>=tscale+i*30+i:
-            #print(n) 
-            #value_T = follow_part_T[n][0]
-            #value_L = follow_part_L[n][0]
-            #value_N = follow_part_N[n][0]
-
-            #mask = (np.isclose(Temp_field, value_T) & np.isclose(Rad_field, value_L) & np.isclose(Nut_field, value_N))
-
-            #idx = np.argwhere(mask)
-            #days = idx[:, 1]
-
-            #days_in_month = np.array([31, 28, 31, 30, 31, 30,31, 31, 30, 31, 30, 31])
-
-            #months = np.searchsorted(np.cumsum(days_in_month), days)
-
-            #if len(np.unique(months)) > 1:
-            #    print("WARNING: several months!")
-            #    print(days)
-            #    print(months)
-#
- #           month = months[0]
-            #print(month, flush=True)
-            #value_T = follow_part_T[n][0]
-            #value_L = follow_part_L[n][0]
-            #value_N = follow_part_N[n][0]
-
-            # Start with temperature matches
-            #idx = np.argwhere(Temp_field == value_T)
-
-            # Keep only matches with the same light
-            #idx = idx[Rad_field[idx[:, 0], idx[:, 1]] == value_L]
-
-            # Keep only matches with the same nutrient
-            #idx = idx[Nut_field[idx[:, 0], idx[:, 1]] == value_N]
-
-            #days = idx[:, 1]
-
-            #days_in_month = np.array([31, 28, 31, 30, 31, 30,31, 31, 30, 31, 30, 31])
-
-            #month = np.searchsorted(np.cumsum(days_in_month), days)
-
-            #if len(month) > 1:
-            #    print('still several matches')
-            #    print('days:', days)
-            #    print('months:', month)
-            #    month=month[0]
-            #else:
-            #    month=month[0]
-
-            #value=follow_part_T[n][0]
-            #idx = np.argwhere(Temp_field == value)
-            # Second index = day of year
-            #days = idx[:, 1]
-            #days_in_month = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
-            #month = np.searchsorted(np.cumsum(days_in_month), days)
-            
-            #if len(month)>1:
-            #    print('several month')
-            #    print(days)
 
                 start = offset
                 end = offset + tscale
@@ -422,33 +354,17 @@ if __name__ == '__main__':
                 mean_dN = np.nanmean(np.log10(np.array(follow_part_N[n][start:end]))-np.log10(2*Nco))
 
                 unique_pids = len(np.unique(follow_part_pid[n][start:end]))
-            #mean_T=np.mean(follow_part_T[n][(i*tscale):((i+1)*tscale)])
-            #mean_N=np.mean(follow_part_N[n][(i*tscale):((i+1)*tscale)])
-            #mean_L=np.mean(follow_part_L[n][(i*tscale):((i+1)*tscale)])
-            #unique_pids=len(np.unique(follow_part_pid[n][(i*tscale):((i+1)*tscale)]))
-            
-            #lagr_dist=lagrangian_distance(follow_part_lat[n][(i*tscale):((i+1)*tscale)], follow_part_lon[n][(i*tscale):((i+1)*tscale)])
+
 
                 lagr_dist = lagrangian_distance(follow_part_lat[n][start:end],follow_part_lon[n][start:end])
             
                 ke_ori=int(follow_part_ke[n][0])
                 ke_fin=int(follow_part_ke[n][end-1])
                 ke_fin_d=int(follow_part_ke[n][-1])
-            #print(ke_fin)
-            #print(i*tscale)
-            #print(((i+1)*tscale))
-            #month_start = np.concatenate(([0], np.cumsum(days_in_month)[:-1]))            
-            
-            
-            #month_start = np.array([0, 31, 59, 90, 120, 151,181, 212, 243, 273, 304, 334])
 
-            #month = (follow_part_month[n] + i) % 12
 
                 i1_eul = month_start[month]
                 i2_eul = (i1_eul + tscale) % 365
-
-            #i1_eul = (month_start[month] + i * tscale) % 365
-            #i2_eul = (month_start[month] + (i + 1) * tscale) % 365
             
                 if i2_eul<i1_eul:
                     mean_T_eul = np.mean(np.concatenate([Temp_field[ke_fin, i1_eul:],Temp_field[ke_fin, :i2_eul]]))
@@ -468,8 +384,6 @@ if __name__ == '__main__':
                     else:
                         print(Temp_field[ke_fin, i1_eul:i2_eul])
                     print('')
-            #    print((i*tscale)
-            #    print(' ')
                 dict_deltaT[ke_fin].append(mean_T-mean_T_eul)
                 dict_deltaN[ke_fin].append(mean_N-mean_N_eul)
                 dict_deltaL[ke_fin].append(mean_L-mean_L_eul)
@@ -731,7 +645,6 @@ if __name__ == '__main__':
                     delta_deaths_perc[l+1][k]=dict_m_n_parts[l][k]/sums_dict_n_parts[l]-adict[l][k]/sum_adicts[l]
 
                 n_parts_all[l+1][k]=dict_m_n_parts_all[l][k]
-                #n_deaths_euler[l+1][k]=adict_all[l][k]
                 delta_deaths_all[l+1][k]=dict_m_n_parts_all[l][k]-adict[l][k]
                 if sums_dict_n_parts_all[l]>0 and sum_adicts[l]>0:
                     delta_deaths_perc_all[l+1][k]=dict_m_n_parts_all[l][k]/sums_dict_n_parts_all[l]-adict[l][k]/sum_adicts[l]
@@ -936,10 +849,6 @@ if __name__ == '__main__':
             n_parts0_all=np.flipud(n_parts0_all)
             write_matrix(n_parts0_all, 'lagr_data/n_parts_all_'+suff+'_'+months_names[l]+'.txt', ' ')
 
-            #n_deaths0_euler_all = np.transpose(n_deaths_euler_all[l].reshape(ny, nx))
-            #n_deaths0_euler_all=np.flipud(n_deaths0_euler_all)
-            #write_matrix(n_deaths0_euler_all, 'lagr_data/n_deaths_euler_all_'+suff+'_'+months_names[l]+'.txt', ' ')
-
             delta_deaths0_all = np.transpose(delta_deaths_all[l].reshape(ny, nx))
             delta_deaths0_all = np.flipud(delta_deaths0_all)
             write_matrix(delta_deaths0_all, 'lagr_data/delta_deaths_all_'+suff+'_'+months_names[l]+'.txt', ' ')
@@ -1054,11 +963,7 @@ if __name__ == '__main__':
 
 
 
-        #X = np.arange(125 * 145).reshape(125, 145).T
-
-  #with PdfPages("lagrangian_variability_"+suff+".pdf") as pdf:
-
-        absmx=np.nanpercentile(abs(median_deltaT0), 99)#max([abs(np.nanmin(median_deltaT0)), abs(np.nanmax(median_deltaT0))])
+        absmx=np.nanpercentile(abs(median_deltaT0), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaT0, "RdBu_r", r'$\Delta T$ (°C) '+months_names[l], mi, mx)
@@ -1071,7 +976,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaT0_opt), 99)#max([abs(np.nanmin(median_deltaT0)), abs(np.nanmax(median_deltaT0))])
+        absmx=np.nanpercentile(abs(median_deltaT0_opt), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaT0_opt, "RdBu_r", r'$\Delta T$ (°C) opt '+months_names[l], mi, mx)
@@ -1084,7 +989,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
         
-        absmx=np.nanpercentile(abs(median_deltaT0_all), 99)#max([abs(np.nanmin(median_deltaT0)), abs(np.nanmax(median_deltaT0))])
+        absmx=np.nanpercentile(abs(median_deltaT0_all), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaT0_all, "RdBu_r", r'$\Delta T$ (°C) all '+months_names[l], mi, mx)
@@ -1097,7 +1002,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaT0_opt_all), 99)#max([abs(np.nanmin(median_deltaT0)), abs(np.nanmax(median_deltaT0))])
+        absmx=np.nanpercentile(abs(median_deltaT0_opt_all), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaT0_opt_all, "RdBu_r", r'$\Delta T$ (°C) opt all '+months_names[l], mi, mx)
@@ -1111,7 +1016,7 @@ if __name__ == '__main__':
         plt.close(fg)
 
 
-        absmx=np.nanpercentile(abs(median_deltaN0), 99)#max([abs(np.nanmin(median_deltaN0)), abs(np.nanmax(median_deltaN0))])
+        absmx=np.nanpercentile(abs(median_deltaN0), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaN0, "BrBG_r", r'$\Delta N$ '+months_names[l], mi, mx)
@@ -1124,7 +1029,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaN0_opt), 99)#max([abs(np.nanmin(median_deltaN0)), abs(np.nanmax(median_deltaN0))])
+        absmx=np.nanpercentile(abs(median_deltaN0_opt), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaN0_opt, "BrBG_r", r'$\Delta N$ opt '+months_names[l], mi, mx)
@@ -1137,7 +1042,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaN0_all), 99)#max([abs(np.nanmin(median_deltaN0)), abs(np.nanmax(median_deltaN0))])
+        absmx=np.nanpercentile(abs(median_deltaN0_all), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaN0_all, "BrBG_r", r'$\Delta N$ all '+months_names[l], mi, mx)
@@ -1150,7 +1055,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaN0_opt_all), 99)#max([abs(np.nanmin(median_deltaN0)), abs(np.nanmax(median_deltaN0))])
+        absmx=np.nanpercentile(abs(median_deltaN0_opt_all), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaN0_opt_all, "BrBG_r", r'$\Delta N$ opt all '+months_names[l], mi, mx)
@@ -1163,7 +1068,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaL0), 99)#max([abs(np.nanmin(median_deltaL0)), abs(np.nanmax(median_deltaL0))])
+        absmx=np.nanpercentile(abs(median_deltaL0), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaL0, "PuOr_r", r'$\Delta L$ '+months_names[l], mi, mx)
@@ -1176,7 +1081,7 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-        absmx=np.nanpercentile(abs(median_deltaL0_all), 99)#max([abs(np.nanmin(median_deltaL0)), abs(np.nanmax(median_deltaL0))])
+        absmx=np.nanpercentile(abs(median_deltaL0_all), 99)
         mi=-absmx
         mx=absmx
         fg=make_figure(median_deltaL0_all, "PuOr_r", r'$\Delta L all$ '+months_names[l], mi, mx)
@@ -1399,13 +1304,6 @@ if __name__ == '__main__':
         pdf.savefig(fg)
         plt.close(fg)
 
-
-
-    #X = X.astype(float)
-    #X[X > 10] = np.nan
-    #fg=make_figure(X, "viridis", 'Ke', 0, 10)
-    #pdf.savefig(fg)
-    #plt.close(fg)
       if compute=='1':
         write_vector(np.array(days_surv), 'lagr_data/days_surv_'+suff+'.txt', ' ')
       else:
@@ -1427,7 +1325,6 @@ if __name__ == '__main__':
         dists=load_matrix('lagr_data/dists_90_'+suff+'.txt', ' ')
         dists = np.array(dists).flatten()
       fig, ax = plt.subplots(figsize=(7, 5))
-      #ax.hist(dists,bins=np.arange(0, max(dists) + 2) - 0.5,edgecolor='black',linewidth=0.5)
       ax.hist(dists,bins=25,edgecolor='black',linewidth=0.5, color='black')
       ax.set_xlabel('90 days lagrangian distance (km)')
       ax.set_ylabel('Number of particles')
@@ -1443,7 +1340,6 @@ if __name__ == '__main__':
         dists0=load_matrix('lagr_data/dists_'+suff+'.txt', ' ')
         dists0 = np.array(dists0).flatten()
       fig, ax = plt.subplots(figsize=(7, 5))
-      #ax.hist(dists0,bins=np.arange(0, max(dists0) + 2) - 0.5,edgecolor='black',linewidth=0.5)
       ax.hist(dists0,bins=25,edgecolor='black',linewidth=0.5, color='black')
       ax.set_xlabel('Total lagrangian distance  (km)')
       ax.set_ylabel('Number of particles')
@@ -1459,7 +1355,6 @@ if __name__ == '__main__':
         divs=load_matrix('lagr_data/divs_90_'+suff+'.txt', ' ')
         divs = np.array(divs).flatten()
       fig, ax = plt.subplots(figsize=(7, 5))
-      #ax.hist(dists,bins=np.arange(0, max(dists) + 2) - 0.5,edgecolor='black',linewidth=0.5)
       ax.hist(divs,bins=20,edgecolor='black',linewidth=0.5, color='black')
       ax.set_xlabel('N divisions 90 days')
       ax.set_ylabel('Number of particles')
@@ -1475,7 +1370,6 @@ if __name__ == '__main__':
         divs0=load_matrix('lagr_data/divs_'+suff+'.txt', ' ')
         divs0 = np.array(divs0).flatten()
       fig, ax = plt.subplots(figsize=(7, 5))
-      #ax.hist(dists0,bins=np.arange(0, max(dists0) + 2) - 0.5,edgecolor='black',linewidth=0.5)
       ax.hist(divs0,bins=20,edgecolor='black',linewidth=0.5, color='black')
       ax.set_xlabel('N divisions')
       ax.set_ylabel('Number of particles')
