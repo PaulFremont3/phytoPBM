@@ -8,7 +8,7 @@
 #SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
  
-python make_gif_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21}
+python make_gif_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21} ${22}
 
 # $1 seed;
 # $2 seasonality;
@@ -24,12 +24,13 @@ python make_gif_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14
 # $12 0:carrying capacity=N or 1:carrying capacity corrected ;
 # $13 Grazing type;0= no grazing, 1=phytoplankton approximation; 2=generalist grazer
 # $14 grazing rate
-# $15 vref
-# $16 number of years trajectories have been computed
+# $15 dz2
+# $16 vref
+# $17 transport integration type 0: with bio, 1: 24 step every day after bio
 
-# $17 year0
-# $18 year1
-# $19 offset
-# $20 pca gif or not
-# $21 add_title # for invasion gif, 0: no title added
+# $18 year0
+# $19 year1
+# $20 offset
+# $21 pca gif or not
+# $22 add_title # for invasion gif, 0: no title added
 
