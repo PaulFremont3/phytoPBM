@@ -123,7 +123,7 @@ if __name__ == '__main__':
     suffixes_euler=['5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref1_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref10_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref100_0_euler.txt']
 
     prefixes_ibm=['mean_Biomass_', 'mean_Richness_', 'mean_Shannon_', 'mean_sigma_','mean_dom_' ,'mean_biogeography_','time_series_all_','time_series_north_','time_series_south_','mean_CHL_']
-    prefixes_euler=['../simulations_euler/mean_Biomass_', '../simulations_euler/mean_Richness_', '../simulations_euler/mean_Shannon_', '../simulations_euler/mean_sigma_', '../simulations_euler/mean_dom_',  '../simulations_euler/mean_biogeography_','../simulations_euler/time_series_all_','../simulations_euler/time_series_north_', '../simulations_euler/time_series_south_', '../simulations_euler/mean_CHL_']
+    prefixes_euler=['../simulations_Euler/mean_Biomass_', '../simulations_Euler/mean_Richness_', '../simulations_Euler/mean_Shannon_', '../simulations_Euler/mean_sigma_', '../simulations_Euler/mean_dom_',  '../simulations_Euler/mean_biogeography_','../simulations_Euler/time_series_all_','../simulations_Euler/time_series_north_', '../simulations_Euler/time_series_south_', '../simulations_Euler/mean_CHL_']
 
     names=['Biomass', 'Richness', 'Shannon', 'sigma' ,'dom','biog','time-series_all','time-series_north','time-series_south','CHL']
     col_maps=[plt.get_cmap('viridis'), plt.get_cmap('magma'), plt.get_cmap('winter'),plt.get_cmap('cool'),'','','','','',plt.get_cmap('YlGn')] 
