@@ -1,20 +1,14 @@
 #!/bin/bash
-date=$1
 k="1000"
 vrefs="1 10 100"
 for v in $vrefs:
 do
 	vref="$( echo $v | tr -d ":" )";
 	sbatch run_double_gyre_ecological_model_north_atlantic_euler.sbatch 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.01 0;
-	echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.01 0 >> simulations_sensitivity_euler_${date}.txt;
+	echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.01 0 >> simulations_sensitivity_euler.txt;
 
 	sbatch run_double_gyre_ecological_model_north_atlantic_euler.sbatch 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.1 181;
-        echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.1 181 >> simulations_sensitivity_euler_${date}.txt;
-	#sbatch run_double_gyre_ecological_model_north_atlantic_euler.sbatch 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 1.0 0.45 $vref 1 0.01 0;
-        #echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 1 0.01 0 >> simulations_sensitivity_euler_${date}.txt;
-
-        #sbatch run_double_gyre_ecological_model_north_atlantic_euler.sbatch 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 0 10 1 5 1.0 0.45 $vref 1 0.1 181;
-        #echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 1 0.1 181 >> simulations_sensitivity_euler_${date}.txt;
+    echo 5 _woa18 _na_eddies_K$k _log_phi_na2_eddies_max2_min-005 1 1 1 100 0 10 1 5 1.0 0.45 $vref 0 0.1 181 >> simulations_sensitivity_euler.txt;
 done
 
 # $1 seed;
