@@ -13,3 +13,4 @@ Rscript plot_modeled_diversity_trade_off.R $1 $2 $3 $4
 # $2 grazing type
 # $3 grazing rate
 # $4 type: richness or shannon
+
