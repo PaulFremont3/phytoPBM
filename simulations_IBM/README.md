@@ -16,7 +16,7 @@ Note: .exe is already provided so you can skip this step
 - run simulations: `./run_simulations.sh`: longest simulations runs for around 5 days
 - Outputs: .txt files in above directories and others in the main folder
 ### 2.2. Reference simulation
-- run the reference simulation: `sbatch run_double_gyre_ecological_model_north_atlantic_par.sbatch 5 _na_eddies_K1000 10 _woa18 2M _na2_woa18 _log_phi_na2_eddies_max2_min-005 1 1 1 100 170000.0 1 5 9.8 10 1.0`
+- run the reference simulation: `sbatch run_double_gyre_ecological_model_north_atlantic_par_hm.sbatch 5 _na_eddies_K1000 10 _woa18 2M _na2_woa18 _log_phi_na2_eddies_max2_min-005 1 1 1 100 2500000.0 1 5 1.0 0.45 1 1.0 1 0.1 0 1`
 - Outputs: .txt files in above directories and others in the main folder  
 Note: this step can be skipped (output files provided in the zenodo archive)
 
