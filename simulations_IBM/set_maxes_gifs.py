@@ -9,7 +9,6 @@ import pickle
 import time
 import copy
 from sklearn.decomposition import PCA
-#import imageio
 import sys
 import random
 from multiprocessing import Pool
@@ -67,8 +66,7 @@ def shannon(h):
   return(shan)
 
 def lognormal_sigma(x):
-    #x=[u for u in x if u != -np.inf and u != 0 and u>0 and u!= np.inf]
-    x=x[(x != -np.inf) & (x > 0) & (x!=np.inf)]#[u for u in x if u != -np.inf and u != 0 and u>0 and u!= np.inf]
+    x=x[(x != -np.inf) & (x > 0) & (x!=np.inf)]
     if x.size>3:
         shape, loc, scale = stats.lognorm.fit(x, floc=0)
     else:
@@ -88,10 +86,28 @@ def find_maxes(suffixes_ibm,suffixes_euler, range_t, gty, type_m, dir_euler):
         B_mas=np.array(B_mas).ravel()
         distrib=np.concatenate((distrib, B_mas))
       elif type_m=='chl':
-        chl_mat=load_matrix('chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
+        chl_mat=load_matrix('chl_matrices/chl_mat_species_'+str(t)+'_'+suff_txt, sep=' ')
         chl_mat=np.array(chl_mat)
+        chl_mat=map(sum, chl_mat)
+        chl_mat=np.array(list(chl_mat))
         chl_mat=np.array(chl_mat).ravel()
         distrib=np.concatenate((distrib, chl_mat))
+      elif type_m=='chl-to-c':
+        chl_mat=load_matrix('chl_matrices/chl_mat_species_'+str(t)+'_'+suff_txt, sep=' ')
+        chl_mat=np.array(chl_mat)
+        chl_mat=map(sum, chl_mat)
+        chl_mat=np.array(list(chl_mat))
+        chl_mat=np.array(chl_mat).ravel()
+        obs_mat=load_matrix('species_matrices/spec_mat_'+str(t)+'_'+suff_txt, sep=' ')
+        obs_mat=np.array(obs_mat)*(106/16)*12.011
+        C_mas=map(sum, obs_mat)
+        C_mas=np.array(list(C_mas))
+        C_mas=np.array(C_mas).ravel()
+        
+        chl_to_c_mat=chl_mat/C_mas
+        chl_to_c_mat=np.array(list(chl_to_c_mat))
+        chl_to_c_mat=np.array(chl_to_c_mat).ravel()
+        distrib=np.concatenate((distrib, chl_to_c_mat))
       elif type_m=='zoop':
         gt_list=['2', '3', '4', '5']
         if gty in gt_list:
@@ -137,10 +153,29 @@ def find_maxes(suffixes_ibm,suffixes_euler, range_t, gty, type_m, dir_euler):
         B_mas=np.array(B_mas).ravel()
         distrib=np.concatenate((distrib, B_mas))
       elif type_m=='chl':
-        a=0
-        #chl_mat=load_matrix(dir_euler+'chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
-        #chl_mat=np.array(chl_mat)
-        #distrib=np.concatenate(distrib, chl_mat)
+        chl_mat=load_matrix(dir_euler+'chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
+        chl_mat=np.array(chl_mat)
+        chl_mat=np.transpose(chl_mat, (1,0))
+        chl_mat= np.nansum(chl_mat, axis=1)
+        chl_mat=np.array(chl_mat).ravel()
+        distrib=np.concatenate((distrib, chl_mat))
+      elif type_m=='chl-to-c':
+        chl_mat=load_matrix(dir_euler+'chl_matrices/chl_mat_'+str(t)+'_'+suff_txt, sep=' ')
+        chl_mat=np.array(chl_mat)
+        chl_mat=np.transpose(chl_mat, (1,0))
+        chl_mat=map(sum, chl_mat)
+        chl_mat=np.array(list(chl_mat))
+        chl_mat=np.array(chl_mat).ravel()
+        obs_mat=load_matrix(dir_euler+'species_matrices/spec_mat_'+str(t)+'_'+suff_txt, sep=' ')
+        obs_mat=np.array(obs_mat)*(106/16)*12.011
+        obs_mat=np.transpose(obs_mat, (1,0))
+        C_mas=map(sum, obs_mat)
+        C_mas=np.array(list(C_mas))
+        C_mas=np.array(C_mas).ravel()
+        chl_to_c_mat=chl_mat/C_mas
+        chl_to_c_mat=np.array(list(chl_to_c_mat))
+        chl_to_c_mat=np.array(chl_to_c_mat).ravel()
+        distrib=np.concatenate((distrib, chl_to_c_mat))
       elif type_m=='zoop':
         gt_list=['2', '3', '4', '5']
         if gty in gt_list:
@@ -176,12 +211,12 @@ def find_maxes(suffixes_ibm,suffixes_euler, range_t, gty, type_m, dir_euler):
           R_mat=np.array(R_mat).ravel()
           print(np.max(R_mat))
           distrib=np.concatenate((distrib, R_mat))
-  if type_m in ['biomass', 'zoop']:
+  if type_m in ['biomass', 'zoop', 'chl-to-c', 'chl']:
     print(np.max(distrib))
     print(np.percentile(distrib, 99))
     print(np.percentile(distrib, 99.5))
     print(np.percentile(distrib, 99.9))
-    vmax=np.percentile(distrib, 99.9)
+    vmax=np.percentile(distrib, 99)
   else:
     vmax=np.max(distrib)
   return vmax
@@ -193,9 +228,10 @@ if __name__ == '__main__':
     dir_euler=str(sys.argv[3])
     n_steps=str(sys.argv[4])
     n_steps0=str(sys.argv[5])
-
-    suffixes_ibm=['5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_500000_10_1_5_9.8_vref1_1.0.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_170000_10_1_5_9.8_vref10_1.0.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_200000_10_1_5_9.8_vref100_1.0.txt']
-    suffixes_euler=['5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_9.8_vref1_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_9.8_vref10_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_9.8_vref100_0_euler.txt']
+    
+    print(type_m, flush=True)
+    suffixes_ibm=['5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_2250000_10_1_5_1.0_dz2-0.45_vref1_1.0.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_2750000_10_1_5_1.0_dz2-0.45_vref10_1.0.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_30000000_10_1_5_1.0_dz2-0.45_vref100_1.0.txt']
+    suffixes_euler=['5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref1_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref10_0_euler.txt', '5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_5_1.0_dz2-0.45_vref100_0_euler.txt']
     range_t = range(int(n_steps), int(n_steps0), 96)
     vmax=find_maxes(suffixes_ibm,suffixes_euler, range_t, gty, type_m, dir_euler)
     write_number(vmax, 'max_'+type_m+'.txt')
