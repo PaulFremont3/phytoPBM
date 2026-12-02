@@ -14,6 +14,7 @@ Note: .exe is already provided so you can skip this step
 - create necessary directories for outputs: `mkdir biomass/  chl_matrices/  follow_B/  follow_Z/  im_seq/ richness_im/  shannon/  sigma/  species_matrices/  zoop_matrices/`
 ### 2.1. Full study
 - run simulations: `./run_simulations.sh`: longest simulations runs for around 5 days
+- run sensitivity simulations: `./run_simulations_sensitivity.sh`: longest simulations runs for around 5 days
 - Outputs: .txt files in above directories and others in the main folder
 ### 2.2. Reference simulation
 - run the reference simulation: `sbatch run_double_gyre_ecological_model_north_atlantic_par_hm.sbatch 5 _na_eddies_K1000 10 _woa18 2M _na2_woa18 _log_phi_na2_eddies_max2_min-005 1 1 1 100 2500000.0 1 5 1.0 0.45 1 1.0 1 0.1 0 1`
@@ -23,6 +24,7 @@ Note: this step can be skipped (output files provided in the zenodo archive)
 ## 3. Run post analysis: time series
 ### 3.1. Full study
 - run `./run_post_an.sh`
+- run `./run_post_an_sensitivity.sh`
 - Outputs:
   - pdfs of time series: `global_concentrations*pdf`
   - pdfs of trade offs: `*trade_off*pdf`
@@ -37,6 +39,7 @@ Note: this step can be skipped (output files provided)
 ## 5. Run post analysis: maps
 ### 5.1. Full study
 -  run `./run_post_an_images.sh`
+-  run `./run_post_an_images_sensitivity.sh`
 -  Outputs:
   - `.png` in above created directories
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
