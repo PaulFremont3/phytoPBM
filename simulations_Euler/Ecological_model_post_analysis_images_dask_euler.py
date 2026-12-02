@@ -212,7 +212,7 @@ def func(u):
   Sig_mat=map(lognormal_sigma, obs_mat)
   Sig_mat=np.array(list(Sig_mat))
 
-  Qs= load_vector('../simulations_12/Qps_'+num_exp+'.txt', sep=' ')
+  Qs= load_vector('../simulations_PBM/Qps_'+num_exp+'.txt', sep=' ')
 
   R_mat=map(lambda x: richness(x, Qs, Vref), obs_mat)
   R_mat=np.array(list(R_mat))
@@ -428,11 +428,11 @@ if __name__ == '__main__':
   suffix_pdf = suff+'_euler.pdf'
   suffix_png= suff+'_euler.png'
 
-  Nc = load_vector('../simulations_12/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Qs= load_vector('../simulations_12/Qps_'+num_exp+'.txt', sep=' ')
-  Vs = load_vector('../simulations_12/Vs_'+num_exp+'.txt', sep=' ')
-  mumax = load_vector('../simulations_12/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Topt = load_vector('../simulations_12/Topts_'+num_exp+'.txt', sep=' ')
+  Nc = load_vector('../simulations_PBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Qs= load_vector('../simulations_PBM/Qps_'+num_exp+'.txt', sep=' ')
+  Vs = load_vector('../simulations_PBM/Vs_'+num_exp+'.txt', sep=' ')
+  mumax = load_vector('../simulations_PBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Topt = load_vector('../simulations_PBM/Topts_'+num_exp+'.txt', sep=' ')
   Topts_pos = [271.15+4*i for i in range(10)]
   markers = ['o', 's', '+', 'x', '*', 'D', 'd', 'H', 'p', 'v']
   follow_B_species= load_matrix('follow_B/follow_B_species_'+suffix_txt, sep=' ')
@@ -484,13 +484,13 @@ if __name__ == '__main__':
       n_survivors0 = 8
     else:
       n_survivors0 = n_survivors
-    vm=read_single_float('../simulations_12/max_biomass.txt')
-    vm_z=read_single_float('../simulations_12/max_zoop.txt')
-    vm_s=read_single_float('../simulations_12/max_shannon.txt')
-    vm_sig=read_single_float('../simulations_12/max_sigma.txt')
-    vm_r=read_single_float('../simulations_12/max_richness.txt')
-    vm_c=read_single_float('../simulations_12/max_chl.txt')
-    vm_ch2c=read_single_float('../simulations_12/max_chl-to-c.txt')
+    vm=read_single_float('../simulations_PBM/max_biomass.txt')
+    vm_z=read_single_float('../simulations_PBM/max_zoop.txt')
+    vm_s=read_single_float('../simulations_PBM/max_shannon.txt')
+    vm_sig=read_single_float('../simulations_PBM/max_sigma.txt')
+    vm_r=read_single_float('../simulations_PBM/max_richness.txt')
+    vm_c=read_single_float('../simulations_PBM/max_chl.txt')
+    vm_ch2c=read_single_float('../simulations_PBM/max_chl-to-c.txt')
     argus = [(i, ind_ord, current_palette, season, field, n_survivors0, suffix_txt, suffix_png, GT, cPCA, vm, vm_z, vm_s, vm_c,vm_sig,vm_r, vm_ch2c, float(vref)) for i in range_years]
     n_cores = int(sys.argv[25]) 
 

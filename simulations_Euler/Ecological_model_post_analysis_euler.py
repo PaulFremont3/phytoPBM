@@ -115,11 +115,11 @@ if __name__ == '__main__':
     follow_Z_s=load_vector('follow_Z_s_'+suffix_txt, sep=' ')
 
   # life history traits parameters
-  Nc = load_vector('../simulations_12/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Vs = load_vector('../simulations_12/Vs_'+num_exp+'.txt', sep=' ')
-  Qs = load_vector('../simulations_12/Qps_'+num_exp+'.txt', sep=' ')
-  mumax = load_vector('../simulations_12/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
-  Topt = load_vector('../simulations_12/Topts_'+num_exp+'.txt', sep=' ')
+  Nc = load_vector('../simulations_PBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Vs = load_vector('../simulations_PBM/Vs_'+num_exp+'.txt', sep=' ')
+  Qs = load_vector('../simulations_PBM/Qps_'+num_exp+'.txt', sep=' ')
+  mumax = load_vector('../simulations_PBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
+  Topt = load_vector('../simulations_PBM/Topts_'+num_exp+'.txt', sep=' ')
 
   Topts_pos = [271.15+4*i for i in range(10)]
 

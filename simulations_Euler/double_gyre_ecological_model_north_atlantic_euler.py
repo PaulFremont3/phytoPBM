@@ -380,10 +380,10 @@ if __name__ == '__main__':
     Topt=20+abs_zero
 
     # Phytoplankton matrix initialisation
-    mu_max=load_vector('../simulations_IBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
-    Ncs=load_vector('../simulations_IBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
-    Topts=load_vector('../simulations_IBM/Topts_'+num_exp+'.txt', sep=' ')
-    Qps=load_vector('../simulations_IBM/Qps_'+num_exp+'.txt', sep=' ')
+    mu_max=load_vector('../simulations_PBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
+    Ncs=load_vector('../simulations_PBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
+    Topts=load_vector('../simulations_PBM/Topts_'+num_exp+'.txt', sep=' ')
+    Qps=load_vector('../simulations_PBM/Qps_'+num_exp+'.txt', sep=' ')
     gtypes=['2', '3', '4', '5', '6']
     if GT in gtypes:
         Qps.append(0)
