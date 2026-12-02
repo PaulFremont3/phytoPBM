@@ -1,5 +1,3 @@
-#setwd("/env/export/cns_n02_scratch/scratch_TaraOcean/BioAdvection_II/Double_gyre_model/model_double_gyre_na_14")
-
 library('RColorBrewer')
 library('plotrix')
 ny <- commandArgs(trailingOnly = T)[1]
@@ -11,25 +9,19 @@ files <- list.files(pattern='n_survivors_5__')
 files_part <- list.files(pattern='number_of_particles_5__')
 files_stats <- list.files(pattern='mean_stats_5__')
 
-#print(files)
-#print(paste( "1_", gt,"_1", sep=''))
-files=files[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files), T, F)]
-#print(files)
-#print(paste( "vref",vref, '_', sep=''))
-#print(grepl(paste( "vref",vref, '_', sep=''), files))
-#files=files[ifelse(grepl(paste( "vref",vref, '_', sep=''), files), T, F)]
-#print(files_part)
-files_part=files_part[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files_part), T, F)]
-#print(files_part)
-#files_part=files_part[ifelse(grepl(paste( "_",vref, '_5.0.txt', sep=''), files_part), T, F)]
-#print(files_part)
-files_stats=files_stats[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files_stats), T, F)]
-#files_stats=files_stats[ifelse(grepl(paste( "vref",vref, '_', sep=''), files_stats), T, F)]
+
+files=files[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files), T, F) & ifelse(grepl(paste( "_10_", sep=''), files), T, F)]
+files_part=files_part[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files_part), T, F) & ifelse(grepl(paste( "_10_", sep=''), files_part), T, F)]
+files_stats=files_stats[ifelse(grepl(paste( "1_", gt,"_",gr, sep=''), files_stats), T, F) & ifelse(grepl(paste( "_10_", sep=''), files_stats), T, F)]
+files = files[!grepl("init", files)]
+files = files[!grepl("offset", files)]
+
+files_part=files_part[!grepl("init", files_part)]
+files_part=files_part[!grepl("offset", files_part)]
+
 print(length(files))
 print(length(files_part))
 print(length(files_stats))
-
-#print(files_part)
 
 if (ty=='richness'){
 	i1=1
@@ -73,22 +65,18 @@ i=1
 for (f in files){
   print(f)
   n <- read.table(f)
-  #print('ok')
   n_surv <- append(n_surv, n$V1)
-  #print('ok')
   m0_0 <- strsplit(f, split='_100_')[[1]][2]
   m0 <- strsplit(m0_0, split=paste( '_',ny, sep=''))[[1]][1]
   m0s <- append(m0s, m0)
 
   vr=strsplit(f, 'vref')[[1]][2]
   vr=strsplit(vr, '_1.0.txt')[[1]][1]
-  #print(vr)
   Vrs = c(Vrs, vr)
 
   tr=strsplit(f,'woa18_1_1_')[[1]][2]
   tr0=strsplit(tr, '_100_')[[1]][1]
   trspts=c(trspts, tr0)
-  #print(trspts)
   if (tr0 !='0'){ 
     K_0 <- strsplit(f, split='__log_phi_na2')[[1]][1]
     K <- strsplit(K_0, split='_K')[[1]][2]
@@ -97,18 +85,13 @@ for (f in files){
     K <- '0'
     Ks <- append(Ks, K)
   } 
-  #print('ok')
   print(files_part[i])
   np <- read.table(files_part[i])
   np=as.vector(np)
   np=unlist(np)
-  #np=np$V1
-  #print('ok')
-  #m_np40 <- mean(np)#[(length(np)-365*4):length(np)]  )
   m_np40 <- mean(np[(length(np)-365*20):length(np)])
   n_parts<-append(n_parts, m_np40)
-  
-  #print(files_stats[i])
+
   nmR <- read.table(files_stats[i])
   if (tr0 !='0'){
     n_maxR <- append(n_maxR, nmR$V2[i1])
@@ -142,7 +125,7 @@ for (f in files){
 print(trspts)
 
 print('ok')
-S <- 5.8e6*5.e6/(125*145)
+V <- 5.8e6*5.e6/(125*145)
 m0s <- as.numeric(m0s)
 ord <- order(m0s)
 n_surv <- n_surv[ord]
@@ -164,14 +147,12 @@ print(Vrs)
 print(m0s)
 print(trspts)
 
-files_euler=c(paste('../simulations_euler_2/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref100_0_euler.txt', sep=''),
-	      paste('../simulations_euler_2/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''),
-	      paste('../simulations_euler_2/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))#,paste('../simulations_euler_1/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max01__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''),   paste('../simulations_euler_1/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max01__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))
-#c(paste('../simulations_euler_1/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1000_0_euler.txt', sep=''),paste('../simulations_euler_1/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''),   paste('../simulations_euler_1/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))
-files_stats_euler=c(paste('../simulations_euler_2/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref100_0_euler.txt', sep=''),
-		    paste('../simulations_euler_2/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''), 
-		    paste('../simulations_euler_2/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))#,paste('../simulations_euler_1/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max01__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''),paste('../simulations_euler_1/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max01__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))
-#c(paste('../simulations_euler_1/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1000_0_euler.txt', sep=''),paste('../simulations_euler_1/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref10_0_euler.txt', sep=''), paste('../simulations_euler_1/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max08__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_vref1_0_euler.txt', sep=''))
+files_euler=c(paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
+	      paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''),
+	      paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
+files_stats_euler=c(paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
+		    paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''), 
+		    paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
 vrefs_euler=c(100, 10, 1)
 
 n_surv_eulers=NULL
@@ -191,7 +172,6 @@ for (i in 1:length(files_euler)){
   n <- read.table(file_euler)
   n_surv_euler <-  n$V1
   n_surv_eulers=c(n_surv_eulers, n_surv_euler)
-  #print(n_surv_euler)
   nmR <- read.table(file_stats_euler)
   n_maxR_euler <-  nmR$V2[i1]
   n_meanR_euler <- nmR$V2[i2]
@@ -215,9 +195,6 @@ for (i in 1:length(files_euler)){
   n_maxR_eulers_S=c(n_maxR_eulers_S, n_maxR_euler_S)
   n_meanR_eulers_S=c(n_meanR_eulers_S, n_meanR_euler_S)
   n_minR_eulers_S=c(n_minR_eulers_S, n_minR_euler_S)
-  #print(n_maxR_euler)
-  #print(n_meanR_euler)
-  #print(n_minR_euler)
 }
 print('euler')
 print(n_maxR_eulers)
@@ -234,16 +211,21 @@ colos <-  brewer.pal(4, 'Dark2')
 names(colos)<- c('1',  '10', '100', '1000')
 vrefs=c(1, 10, 100, 1000)
 
+
+Vrs=as.numeric(Vrs)
+m0s=as.numeric(m0s)
+
+
 par(mgp = c(3, 1, 0), lwd=2, mar = c(15, 15, 0.1, 0.1))
 
 pdf(paste('modeled_',ty,'_m0_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
 selo <- trspts!="0"
 print(trspts)
-mio =  0#max ( c( min(as.numeric(n_surv[selo])) -1 ,0, n_surv_eulers))
+mio =  0
 mxo = max( c(as.numeric(n_surv[selo]) , n_surv_eulers)) +1
-plot(0,0, xlim=c(min(as.numeric(m0s[selo])/S), max(as.numeric(m0s[selo])/S)), ylim=c(mio, mxo), col=scales::alpha('white', 0), 
-     xlab='m0/S (mmolN/m2)', ylab='Number of surviving species', cex.axis=4, cex.lab=1.5, log='x', xaxt='n', yaxt='n')
-xrange <- range(as.numeric(m0s[selo])/S, na.rm = TRUE)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])/V), max(as.numeric(m0s[selo])/V)), ylim=c(mio, mxo), col=scales::alpha('white', 0), 
+     xlab='m0/V (mmolN/m3)', ylab='Number of surviving species', cex.axis=4, cex.lab=1.5, log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])/V, na.rm = TRUE)
 major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
 minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
 minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
@@ -260,8 +242,8 @@ for (k in unique(vrefs)){
     print(sel)
     print(n_surv[sel])
     print(colos[as.character(k)])
-    points(m0s[sel]/S , n_surv[sel] , pch=19, cex=3, col=colos[as.character(k)])
-    points(m0s[sel]/S , n_surv[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+    points(m0s[sel]/V , n_surv[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]/V , n_surv[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
   }
 }
 j=1
@@ -272,12 +254,12 @@ for (n_surv_euler in n_surv_eulers){
 }
 dev.off()
 
-mio0 = 0#max( c(0, min(as.numeric(n_maxR[trspts!='0']))-1, n_maxR_eulers))
+mio0 = 0
 mxo0= max(c(as.numeric(n_maxR[trspts!='0']), n_maxR_eulers))+inc
 pdf(paste('modeled_max_',ty,'_m0_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
-plot(0,0, xlim=c(min(as.numeric(m0s[selo])/S), max(as.numeric(m0s[selo])/S)), ylim=c(mio0, mxo0), col=scales::alpha('white', 0),
-     xlab='m0/S (mmolN/m2)', ylab='Maximum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
-xrange <- range(as.numeric(m0s[selo])/S, na.rm = TRUE)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])/V), max(as.numeric(m0s[selo])/V)), ylim=c(mio0, mxo0), col=scales::alpha('white', 0),
+     xlab='m0/V (mmolN/m3)', ylab='Maximum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])/V, na.rm = TRUE)
 major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
 minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
 minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
@@ -290,8 +272,8 @@ box(lwd=3)
 for (k in unique(vrefs)){
   if (k!='0'){
     sel <- Vrs==k & trspts=='1'
-    points(m0s[sel]/S, n_maxR[sel] , pch=19, cex=3, col=colos[as.character(k)])
-    points(m0s[sel]/S, n_maxR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+    points(m0s[sel]/V, n_maxR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]/V, n_maxR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
   }
 }
 j=1
@@ -300,18 +282,14 @@ for (n_maxR_euler in n_maxR_eulers){
   abline(h=n_maxR_euler, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
-
-
-
-#abline(h=n_maxR_euler, col='black', lwd=2)
 dev.off()
 
-mio1 = 0#max( c(0, min(as.numeric(n_minR[trspts!='0']))-1, n_minR_eulers))
+mio1 = 0
 mxo1= max(c(as.numeric(n_minR[trspts!='0']), n_minR_eulers))+inc
 pdf(paste('modeled_min_',ty,'_m0_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
-plot(0,0, xlim=c(min(as.numeric(m0s[selo])/S), max(as.numeric(m0s[selo])/S)), ylim=c(mio1, mxo1), col=scales::alpha('white', 0),
-     xlab='m0/S (mmolN/m2)', ylab='Minimum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
-xrange <- range(as.numeric(m0s[selo])/S, na.rm = TRUE)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])/V), max(as.numeric(m0s[selo])/V)), ylim=c(mio1, mxo1), col=scales::alpha('white', 0),
+     xlab='m0/V (mmolN/m3)', ylab='Minimum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])/V, na.rm = TRUE)
 major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
 minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
 minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
@@ -324,8 +302,8 @@ box(lwd=3)
 for (k in unique(vrefs)){
   if (k!='0'){
     sel <- Vrs==k & trspts=='1'
-    points(m0s[sel]/S, n_minR[sel] , pch=19, cex=3, col=colos[as.character(k)])
-    points(m0s[sel]/S, n_minR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+    points(m0s[sel]/V, n_minR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]/V, n_minR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
   }
 }
 j=1
@@ -335,16 +313,15 @@ for (n_minR_euler in n_minR_eulers){
   j=j+1
 }
 
-#abline(h=n_minR_euler, col='black', lwd=2)
 dev.off()
 
-mio2 = 0#max( c(0, min(as.numeric(n_meanR[trspts!='0']))-1, n_meanR_eulers) )
+mio2 = 0
 
 mxo2= max(c( as.numeric(n_meanR[trspts!='0']), n_meanR_eulers))+inc
 pdf(paste('modeled_mean_',ty,'_m0_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
-plot(0,0, xlim=c(min(as.numeric(m0s[selo])/S), max(as.numeric(m0s[selo])/S)), ylim=c(mio2, mxo2), col=scales::alpha('white', 0),
-     xlab='m0/S (mmolN/m2)', ylab='Average mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n',yaxt='n')
-xrange <- range(as.numeric(m0s[selo])/S, na.rm = TRUE)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])/V), max(as.numeric(m0s[selo])/V)), ylim=c(mio2, mxo2), col=scales::alpha('white', 0),
+     xlab='m0/V (mmolN/m3)', ylab='Average mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n',yaxt='n')
+xrange <- range(as.numeric(m0s[selo])/V, na.rm = TRUE)
 major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
 minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
 minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
@@ -358,8 +335,8 @@ box(lwd=3)
 for (k in unique(vrefs)){
   if (k!='0'){
     sel <- Vrs==k & trspts=='1'
-    points(m0s[sel]/S, n_meanR[sel] , pch=19, cex=3, col=colos[as.character(k)])
-    points(m0s[sel]/S, n_meanR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+    points(m0s[sel]/V, n_meanR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]/V, n_meanR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
   }
 }
 j=1
@@ -369,8 +346,141 @@ for (n_meanR_euler in n_meanR_eulers){
   j=j+1
 }
 
-#abline(h=n_meanR_euler, col='black', lwd=2)
 dev.off()
+
+
+
+pdf(paste('modeled_',ty,'_t-exclu_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
+selo <- trspts!="0"
+print(trspts)
+mio =  0
+mxo = max( c(as.numeric(n_surv[selo]) , n_surv_eulers)) +1
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V), max(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V)), ylim=c(mio, mxo), col=scales::alpha('white', 0),
+     xlab='m0*Vref/V', ylab='Number of surviving species', cex.axis=4, cex.lab=1.5, log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])*Vrs[selo]/V, na.rm = TRUE)
+major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
+minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
+minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
+axis(1, at = major.ticks,
+     labels = parse(text = paste0("10^", log10(major.ticks))),
+     tcl = -0.5, cex.axis = 4, lwd.ticks = 2, mgp=c(3, 2, 0))
+axis(1, at = minor.ticks, labels = FALSE, tcl = -0.25,  lwd.ticks = 2)
+axis(2, lwd.ticks = 2, las=2, cex.axis = 4)
+box(lwd=3)
+for (k in unique(vrefs)){
+  if (k!='0'){
+    sel <- Vrs==k & trspts=='1'
+    print(k)
+    print(sel)
+    print(n_surv[sel])
+    print(colos[as.character(k)])
+    points(m0s[sel]*Vrs[sel]/V , n_surv[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]*Vrs[sel]/V , n_surv[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+  }
+}
+j=1
+for (n_surv_euler in n_surv_eulers){
+  vr=vrefs_euler[j]
+  abline(h=n_surv_euler, col=colos[as.character(vr)], lwd=4)
+  j=j+1
+}
+dev.off()
+
+mio0 = 0
+mxo0= max(c(as.numeric(n_maxR[trspts!='0']), n_maxR_eulers))+inc
+pdf(paste('modeled_max_',ty,'_t-exclu_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V), max(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V)), ylim=c(mio0, mxo0), col=scales::alpha('white', 0),
+     xlab='m0*Vref/V', ylab='Maximum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])*Vrs[selo]/V, na.rm = TRUE)
+major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
+minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
+minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
+axis(1, at = major.ticks,
+     labels = parse(text = paste0("10^", log10(major.ticks))),
+     tcl = -0.5, cex.axis = 4, lwd.ticks = 2,  mgp=c(3, 3, 0))
+axis(1, at = minor.ticks, labels = FALSE, tcl = -0.25, lwd.ticks = 2)
+axis(2, lwd.ticks = 2, las=2, cex.axis = 4)
+box(lwd=3)
+for (k in unique(vrefs)){
+  if (k!='0'){
+    sel <- Vrs==k & trspts=='1'
+    points(m0s[sel]*Vrs[sel]/V, n_maxR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]*Vrs[sel]/V, n_maxR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+  }
+}
+j=1
+for (n_maxR_euler in n_maxR_eulers){
+  vr=vrefs_euler[j]
+  abline(h=n_maxR_euler, col=colos[as.character(vr)], lwd=4)
+  j=j+1
+}
+dev.off()
+
+mio1 = 0
+mxo1= max(c(as.numeric(n_minR[trspts!='0']), n_minR_eulers))+inc
+pdf(paste('modeled_min_',ty,'_t-exclu_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V), max(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V)), ylim=c(mio1, mxo1), col=scales::alpha('white', 0),
+     xlab='m0*Vref/V', ylab='Minimum mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n', yaxt='n')
+xrange <- range(as.numeric(m0s[selo])*Vrs[selo]/V, na.rm = TRUE)
+major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
+minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
+minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
+axis(1, at = major.ticks,
+     labels = parse(text = paste0("10^", log10(major.ticks))),
+     tcl = -0.5, cex.axis = 4, lwd.ticks = 2, mgp=c(3, 3, 0))
+axis(1, at = minor.ticks, labels = FALSE, tcl = -0.25, lwd.ticks = 2)
+axis(2, lwd.ticks = 2, las=2, cex.axis = 4)
+box(lwd=3)
+for (k in unique(vrefs)){
+  if (k!='0'){
+    sel <- Vrs==k & trspts=='1'
+    points(m0s[sel]*Vrs[sel]/V, n_minR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]*Vrs[sel]/V, n_minR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+  }
+}
+j=1
+for (n_minR_euler in n_minR_eulers){
+  vr=vrefs_euler[j]
+  abline(h=n_minR_euler, col=colos[as.character(vr)], lwd=2)
+  j=j+1
+}
+dev.off()
+
+
+mio2 = 0
+
+mxo2= max(c( as.numeric(n_meanR[trspts!='0']), n_meanR_eulers))+inc
+pdf(paste('modeled_mean_',ty,'_t-exclu_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
+plot(0,0, xlim=c(min(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V), max(as.numeric(m0s[selo])*as.numeric(Vrs[selo])/V)), ylim=c(mio2, mxo2), col=scales::alpha('white', 0),
+     xlab='m0*Vref/V', ylab='Average mean number of surviving species', cex.axis=4, cex.lab=1.5,  log='x', xaxt='n',yaxt='n')
+xrange <- range(as.numeric(m0s[selo])*Vrs[selo]/V, na.rm = TRUE)
+major.ticks <- 10^seq(floor(log10(xrange[1])), ceiling(log10(xrange[2])))
+minor.ticks <- as.vector(outer(1:9, major.ticks, `*`))
+minor.ticks <- minor.ticks[minor.ticks > xrange[1] & minor.ticks < xrange[2]]
+axis(1, at = major.ticks,
+     labels = parse(text = paste0("10^", log10(major.ticks))),
+     tcl = -0.5, cex.axis = 4, lwd.ticks = 2, mgp=c(3, 3, 0))
+axis(1, at = minor.ticks, labels = FALSE, tcl = -0.25, lwd.ticks = 2)
+axis(2, lwd.ticks = 2, las=2, cex.axis = 4)
+box(lwd=3)
+
+for (k in unique(vrefs)){
+  if (k!='0'){
+    sel <- Vrs==k & trspts=='1'
+    points(m0s[sel]*Vrs[sel]/V, n_meanR[sel] , pch=19, cex=3, col=colos[as.character(k)])
+    points(m0s[sel]*Vrs[sel]/V, n_meanR[sel] ,  lwd=4, col=colos[as.character(k)] , type='l')
+  }
+}
+j=1
+for (n_meanR_euler in n_meanR_eulers){
+  vr=vrefs_euler[j]
+  abline(h=n_meanR_euler, col=colos[as.character(vr)], lwd=4)
+  j=j+1
+}
+dev.off()
+
+
+
 
 print(n_parts)
 pdf(paste('modeled_',ty,'_n_part_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
@@ -400,16 +510,15 @@ for (n_surv_euler in n_surv_eulers){
   abline(h=n_surv_euler, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
-
-#abline(h=n_surv_euler, col='black', lwd=2)
 dev.off()
 
 
-mio0 = 0#max( c(0, min(as.numeric(n_maxR[trspts!='0']))-1, n_maxR_eulers))
+
+
+mio0 = 0
 mxo0= max(c(as.numeric(n_maxR[trspts!='0']), n_maxR_eulers))+inc
 print(mxo0)
 print(n_maxR[trspts!='0'])
-#print(trspts)
 pdf(paste('modeled_max_',ty,'_n_part_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
 plot(0,0, xlim=c(min(n_parts), max(n_parts)), ylim=c(mio0, mxo0), col=scales::alpha('white', 0), xaxt='n',yaxt='n',
      xlab='Mean number of particles', ylab='Maximum mean number of surviving species', cex.axis=4, cex.lab=1.5, log='x')
@@ -436,6 +545,8 @@ for (n_maxR_euler in n_maxR_eulers){
   abline(h=n_maxR_euler, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
+
+
 
 
 plot(0,0, xlim=c(min(n_parts), max(n_parts)), ylim=c(mio0, mxo0), col=scales::alpha('white', 0), xaxt='n',yaxt='n',
@@ -489,13 +600,9 @@ for (n_maxR_euler_S in n_maxR_eulers_S){
   abline(h=n_maxR_euler_S, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
-
-
-
-#abline(h=n_maxR_euler, col='black', lwd=2)
 dev.off()
 
-mio1 = 0#max( c(0, min(as.numeric(n_minR[trspts!='0']))-1, n_minR_eulers))
+mio1 = 0
 mxo1= max(c(as.numeric(n_minR[trspts!='0']), n_minR_eulers))+inc
 pdf(paste('modeled_min_',ty,'_n_part_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
 plot(0,0, xlim=c(min(n_parts), max(n_parts)), ylim=c(mio1, mxo1), col=scales::alpha('white', 0),xaxt='n', yaxt='n',
@@ -575,11 +682,9 @@ for (n_minR_euler_S in n_minR_eulers_S){
   abline(h=n_minR_euler_S, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
-
-#abline(h=n_minR_euler, col='black', lwd=2)
 dev.off()
 
-mio2 = 0#min( c(0, min(as.numeric(n_meanR[trspts!='0']))-1, n_meanR_eulers) )
+mio2 = 0
 mxo2= max(c(as.numeric(n_meanR[trspts!='0']), n_meanR_eulers))+inc
 pdf(paste('modeled_mean_',ty,'_n_part_tdeath_trade_off_',ny,'_',gt,'.pdf', sep=''), width=10)
 plot(0,0, xlim=c(min(n_parts), max(n_parts)), ylim=c(mio2, mxo2), col=scales::alpha('white', 0),xaxt='n',yaxt='n',
@@ -659,9 +764,6 @@ for (n_meanR_euler_S in n_meanR_eulers_S){
   abline(h=n_meanR_euler_S, col=colos[as.character(vr)], lwd=4)
   j=j+1
 }
-
-
-#abline(h=n_meanR_euler, col='black', lwd=2)
 dev.off()
 
 set_col=brewer.pal(5, 'Dark2')
