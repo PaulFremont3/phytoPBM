@@ -29,7 +29,7 @@ Note: this step can be skipped (output files provided in the zenodo archive)
   - pdfs of time series: `global_concentrations*pdf`
   - pdfs of trade offs: `*trade_off*pdf`
 ### 3.2. Reference simulation
-- run the post analysis for the reference simulation: `sbatch run_Ecological_model_post_analysis.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 10 1.0 9`
+- run the post analysis for the reference simulation: `sbatch run_Ecological_model_post_analysis.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2500000 10 1 5 1.0 0.45 1 1.0 9 0.1 0` 
 
 ## 4. Find value ranges across euler and IBM simulations for maps
 - run `sbatch run_set_maxes_gifs.sbatch *variable* 5 ../simulations_Euler/ 78913 87600` for variable in biomass, zoop, chl, sigma, shannon
@@ -45,15 +45,22 @@ Note: this step can be skipped (output files provided)
   - mean images (yearly averages): `*variable*_mean_*pdf`, for variable in biomass, CHL, im_mean (dominant species), richness, shannon, sigma
 - run `python make_maps_scaled.py`, outputs: `*variable*_comparisons.pdf` , for variable in Biomass, CHL, Richness, Shannon, sigma
 ### 5.2. Reference simulation
-- run the post analysis (maps) for the reference simulation: `sbatch run_Ecological_model_post_analysis_images_dask.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 $vref 1.0 9 78913 87600 1 0 3`
+- run the post analysis (maps) for the reference simulation: `sbatch run_Ecological_model_post_analysis_images_dask.sbatch 5 _woa18 _na_eddies_K${k} _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2500000 10 1 5 1.0 0.45 1 1.0 9 0.1 0 78913 87600 1 0 3`
 
 ## 6. Generate gifs
 ### 6.1. Full study
 - run `./run_gifs.sh`
 - Output: gifs: `*variable*_*.gif` for variable in biomass, dominant_species, richness, shannon
 ### 6.2. Reference simulation
-- Generate gifs for the reference simulation: `sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 10 1.0 9 10 3.04 0 0`
+- Generate gifs for the reference simulation: `sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2500000 10 1 5 1.0 0.45 1 1.0 9 10 3.04 0 0`
 
 ## 7. Richness and diversity Euler vs IBM analysis (full study only)
-- run `sbatch run_plot_modeled_diversity_trade_off.sbatch 10 5 9.8 *variable*` for variable in shannon, richness
+- run `sbatch run_plot_modeled_diversity_trade_off.sbatch 10 5 1.0 *variable*` for variable in shannon, richness
 - Outputs: pdf files `modeled_*pdf`
+
+## 8. Lagrangian analysis
+### 8.1. Full study
+- run `./run_lagrangian_all.sh`
+- Output: pdfs: `lagrangian*_*.pdf`
+### 8.2. Reference simulation
+- Generate pdfs for the reference simulation: `sbatch run_lagrangian_analysis.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2500000 10 1 5 1.0 0.45 1 1.0 0.1 0`
