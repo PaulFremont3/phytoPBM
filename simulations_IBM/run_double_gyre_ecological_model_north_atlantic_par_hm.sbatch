@@ -7,8 +7,6 @@
 #SBATCH -p standard
 #SBATCH  --time=168:00:00                        # Duration of the job (Ex: 10 mins) 336 for serial queue
 #SBATCH -o run_double_gyre_ecological_model_north_atlantic-%j.out                        # Combined output and error messages file
-#SBATCH --mail-type=BEGIN,END,FAIL              # Mail preferences
-#SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
 # Set OpenMP environment variables
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
