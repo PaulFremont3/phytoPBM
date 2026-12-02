@@ -4,8 +4,6 @@
 #SBATCH --mem-per-cpu=6G                        # Memory per core
 #SBATCH  --time=01:00:00                        # Duration of the job (Ex: 10 mins)
 #SBATCH -o run_Ecological_model_post_analysis_images_dask-%j.out                        # Combined output and error messages file
-#SBATCH --mail-type=BEGIN,END,FAIL              # Mail preferences
-#SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
  
 python Ecological_model_post_analysis_images_dask.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21} ${22} ${23} ${24} ${25}
