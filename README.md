@@ -15,9 +15,9 @@ Follow the `README.md` files of each folder in the following order:
 #### 1.3. `variables_extraction/`: this will generate MLD, nutrient and temperature fields  
 #### 1.4. `Trajectories/`: trajectories will be stored there and there is one step to merge `.nc` files to concatenate them (for faster computation for high particle number simulations)  
 #### 1.5. `simulations_IBM/` point 1.1 to 3.1: simulations of the IBM and post analysis  
-#### 1.6. `simulations_Euler/` point 1.1 to 3.1: simulations of the Euler model and post analysis  
-#### 1.7. Model comparison: point 4.1 to 6.1 of `simulations_IBM/`, then points 4.1 and 5.1 of `simulations_Euler/` and finally point 7.1 of `simulations_IBM/`  
+#### 1.6. `simulations_Euler/` point 1.1 to 2.1: simulations of the Euler model and post analysis  
+#### 1.7. Model comparison: point 4.1 to 6.1 of `simulations_IBM/`, then points 3.1 and 4.1 of `simulations_Euler/` finally point 7.1 and 8.1 of `simulations_IBM/`
 
 ### 2. Reference simulation
-#### 2.1. `simulations_IBM/` point 1.2 to 6.2: reference simulation of the IBM and post analysis
+#### 2.1. `simulations_IBM/` point 1.2 to 8.2: reference simulation of the IBM and post analysis
 #### 2.2. `simulations_Euler/` point 1.2 to 5.2: reference simulation of the Euler model and post analysis
