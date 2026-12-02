@@ -3,23 +3,13 @@ import numpy as np
 import math as mt
 import matplotlib.pyplot as plt
 import random
-from time import time
+import time
 import math as mt
 import sys
 import multiprocessing
 import os
 from numba import njit, prange
 
-# tentative chlorophyll parallel (obsoltete, too long)
-@njit(parallel=True)
-def compute_rho_chl(gr_chl, alpha_l, Rad_mt, theta_max, Pmt):
-    rho = np.zeros_like(gr_chl, dtype=np.float32)
-    for i in prange(gr_chl.shape[0]):
-        for j in range(gr_chl.shape[1]):
-            for k in range(gr_chl.shape[2]):
-                if Pmt[i,j,k] != 0:
-                    rho[i,j,k] = (theta_max * gr_chl[i,j,k] / (alpha_l * Rad_mt[j,k]))**0.5
-    return rho
 
 def load_vector(name, sep):
     with open(name, 'r') as f:
@@ -38,8 +28,9 @@ def write_vector(vec, name, sep, inc):
     with open(name, inc) as f:
         f.write(sep.join(map(str, vec)) + '\n')
 
+@njit
 def F(y, t):
-    u=np.sqrt(pow(y,2)+pow(t,2))-t*np.log((t+np.sqrt(pow(y,2)+pow(t,2)))/y)
+    u=np.sqrt(np.power(y,2)+np.power(t,2))-t*np.log((t+np.sqrt(np.power(y,2)+np.power(t,2)))/y)
     return(u)
 
 def Q_grazer(r):
@@ -50,64 +41,90 @@ def Q_grazer(r):
     Qz3=Qz2*16/106
     return(Qz3)
 
-# advection and diffusion (calculate gradients)
-def calc_grads(P, V, U):
-    P[:,0,:]=P[:,2,:]
-    P[:,lon.size+1,:]=P[:,lon.size-1, :]
-    P[:,:,0]=P[:,:,2]
-    P[:,:,lat.size+1]=P[:,:,lat.size-1]
-    
-    gradPy=P[:,2:(lon.size+2), 1:(lat.size+1)]-P[:,0:(lon.size), 1:(lat.size+1)]
-    UgradP=U[1:(lon.size+1), 1:(lat.size+1),day]*gradPy
-    
-    gradPx=P[:,1:(lon.size+1), 2:(lat.size+2)]-P[:,1:(lon.size+1), 0:(lat.size)]
-    VgradP=V[1:(lon.size+1), 1:(lat.size+1),day]*gradPx
-    
-    gradgradPy=( P[:,2:(lon.size+2), 1:(lat.size+1)]+P[:,0:(lon.size), 1:(lat.size+1)]
-                -2*P[:,1:(lon.size+1),1:(lat.size+1)] )
 
-    gradgradPx=( P[:,1:(lon.size+1), 2:(lat.size+2)]+P[:,1:(lon.size+1), 0:(lat.size)]
-                -2*P[:,1:(lon.size+1),1:(lat.size+1)] )
+@njit
+def calc_grads(Mt, V, U, day, nlon, nlat):
+
+    Mt[:, 0, :] = Mt[:, 2, :]
+    Mt[:, nlon+1, :] = Mt[:, nlon-1, :]
+    Mt[:, :, 0] = Mt[:, :, 2]
+    Mt[:, :, nlat+1] = Mt[:, :, nlat-1]
+
+    gradPy = Mt[:, 2:nlon+2, 1:nlat+1] - Mt[:, 0:nlon, 1:nlat+1]
+    UgradP = U[1:nlon+1, 1:nlat+1, day] * gradPy
+
+    gradPx = Mt[:, 1:nlon+1, 2:nlat+2] - Mt[:, 1:nlon+1, 0:nlat]
+    VgradP = V[1:nlon+1, 1:nlat+1, day] * gradPx
+
+    gradgradPy = (Mt[:, 2:nlon+2, 1:nlat+1]+ Mt[:, 0:nlon, 1:nlat+1]- 2 * Mt[:, 1:nlon+1, 1:nlat+1])
+
+    gradgradPx = (Mt[:, 1:nlon+1, 2:nlat+2]+ Mt[:, 1:nlon+1, 0:nlat]- 2 * Mt[:, 1:nlon+1, 1:nlat+1])
+
     return UgradP, VgradP, gradgradPy, gradgradPx
 
-# advection and diffusion
-def advection(M, V, U, size):
-#    M, V, U, 
-    theta=1/2
-    UgradM, VgradM, gradgradMy, gradgradMx = calc_grads(P=M, V=V, U=U)
+@njit
+def advection(M, V, U, day, diff, dt, dx, dy, nlon, nlat):
+    size = M.shape[0]
 
-    Mn=np.zeros((size,lon.size+2,lat.size+2))
-    Mn[:,1:(lon.size+1),1:(lat.size+1)] = (M[:,1:(lon.size+1),1:(lat.size+1)]+diff*(dt/(dx*dx))*gradgradMx
-                                               +diff*(dt/(dy*dy))*gradgradMy
-                                               -(dt/(2*dx))*UgradM-(dt/(2*dy))*VgradM )
-    d0=np.zeros((size,lon.size+2,lat.size+2))
-    d0[:,1:(lon.size+1),1:(lat.size+1)]=( diff*(dt/(dx*dx))*gradgradMx
-                                             +diff*(dt/(dy*dy))*gradgradMy
-                                             -(dt/(2*dx))*UgradM-(dt/(2*dy))*VgradM )
+    theta = 0.5
 
-    UgradM1, VgradM1, gradgradMy1, gradgradMx1 = calc_grads(P=Mn, V=Vf, U=Uf)
+    UgradM, VgradM, gradgradMy, gradgradMx = calc_grads(M, V, U, day, nlon, nlat)
 
-    d1=np.zeros((size,lon.size+2,lat.size+2))
-    d1[:,1:(lon.size+1),1:(lat.size+1)] = (diff*(dt/(dx*dx))*gradgradMx1+diff*(dt/(dy*dy))*gradgradMy1
-                                               -(dt/(2*dx))*UgradM1-(dt/(2*dy))*VgradM1 )
+    Mn = np.zeros_like(M)
 
-    M[:,1:(lon.size+1),1:(lat.size+1)]= ( M[:,1:(lon.size+1),1:(lat.size+1)]
-                                             + (1-theta)*d0[:,1:(lon.size+1),1:(lat.size+1)]
-                                             + theta*d1[:,1:(lon.size+1),1:(lat.size+1)] )
+    Mn[:, 1:nlon+1, 1:nlat+1] = (M[:, 1:nlon+1, 1:nlat+1]+ diff * dt/(dx*dx) * gradgradMx + diff * dt/(dy*dy) * gradgradMy - dt/(2*dx) * UgradM - dt/(2*dy) * VgradM)
+
+    d0 = Mn - M
+
+    UgradM1, VgradM1, gradgradMy1, gradgradMx1 = calc_grads(Mn, V, U, day, nlon, nlat)
+
+    d1 = np.zeros_like(M)
+
+    d1[:, 1:nlon+1, 1:nlat+1] = (diff * dt/(dx*dx) * gradgradMx1 + diff * dt/(dy*dy) * gradgradMy1 - dt/(2*dx) * UgradM1 - dt/(2*dy) * VgradM1)
+
+    M[:, 1:nlon+1, 1:nlat+1] += ( (1-theta) * d0[:, 1:nlon+1, 1:nlat+1] + theta * d1[:, 1:nlon+1, 1:nlat+1])
+
     return M
 
+@njit
+def calc_chl(gr_chl, d_chl, z_mort_chl, Pmt, Chlmt,alpha_l, Rad_mt, theta_max, dt_bio):
+
+    C = Pmt * (106.0 / 16.0) * 12.011
+    theta = Chlmt/C
+    C_K = np.sum(C, axis=0)
+
+    Chl_K=np.sum(Chlmt, axis=0)
+    
+    rho_chl = theta_max**2 * gr_chl / (alpha_l * Rad_mt * theta)
+
+    inc_CHL = (gr_chl * C * rho_chl - d_chl * Chlmt) * dt_bio
+
+    # Zooplankton loss
+    zoop_m_chl = np.zeros_like(C)
+    for i in range(C.shape[0]):
+        for j in range(C.shape[1]):
+            for k in range(C.shape[2]):
+                if C_K[j, k] > 0:
+                    zoop_m_chl[i, j, k] = z_mort_chl[i, j, k]*(Chlmt[i, j, k]/C_K[j, k])
+
+    inc_CHL -= zoop_m_chl*dt_bio
+    # Remove NaNs
+    inc_CHL = np.nan_to_num(inc_CHL, nan=0.0)
+    return inc_CHL
 
 # growth
-def growth(Pm,Zm, Nut_mt, Temp_mt, SSD_mt, Rad_mt, MLD_mt, gt, Gtypes):
+@njit
+def growth(Pm,Zm, Nut_mt, Temp_mt, SSD_mt, Rad_mt, MLD_mt, gt, Gtypes, dt_bio):
     # temperature dep
-    T_dep = tauT*np.exp(-AT*(1/Temp_mt-1/TN))*np.exp(-BT*pow(abs(Temp_mt-Topt_mat),bT))
+    T_dep = (tauT* np.exp(-AT * (1 / Temp_mt - 1 / TN))* np.exp(-BT * np.power(np.abs(Temp_mt - Topt_mat), bT)))
     
     # light dep
     tau0 = SSD_mt/2
     H = MLD_mt
     J = Rad_mt
     phi = mu_max_mat*tau0/(alpha_l*J)
-    Pcont=np.apply_along_axis(sum,0, Pm)
+    Pcont = np.sum(Pm, axis=0)
+    #Pcont=np.apply_along_axis(sum,0, Pm)
     k = e_w+e_p*Pcont
     F1=F(phi*np.exp(k*H),tau0)
     F2=F(phi, tau0)
@@ -120,35 +137,57 @@ def growth(Pm,Zm, Nut_mt, Temp_mt, SSD_mt, Rad_mt, MLD_mt, gt, Gtypes):
     
     # find highest growths (for control)
     gr_mat=mu_max_mat*N_dep*L_dep*T_dep
-    control_mus=np.apply_along_axis(max,0,gr_mat)
+    control_mus = np.empty((gr_mat.shape[1], gr_mat.shape[2]))
+
+    for i in range(gr_mat.shape[1]):
+        for j in range(gr_mat.shape[2]):
+            control_mus[i, j] = gr_mat[0, i, j]
+            for s in range(1, gr_mat.shape[0]):
+                gro = gr_mat[s, i, j]
+                if gro > control_mus[i, j]:
+                    control_mus[i, j] = gro
     
     t_dep=tauT*np.exp(-AT*(1/Temp_mt-1/TN))
     # equilibrium
-    net_d=d*t_dep
+    net_d=d*t_dep#+g*t_dep*Zstar*holling_2/Nut_mt
     a = Nut_mt
     b=Kc*(control_mus-net_d)
     epsilon=0.01
-    b[b<0]=epsilon
+    for i in range(b.shape[0]):
+        for j in range(b.shape[1]):
+            b[i, j] = epsilon if b[i, j] < 0 else b[i, j]
     tau = a/b
+
    
     if gt in Gtypes:
-        holling_2=pow(Pcont,2)/(pow(kz,2)+pow(Pcont,2))
+        holling_2=Pcont**2/(kz**2+Pcont**2)
         Pcont_exp = Pcont[None, :, :]
-        zoo_term = np.divide(g * t_dep * Zm * holling_2 * Pm,Pcont_exp,out=np.zeros_like(Pm),where=Pcont_exp != 0)
+
+        zoo_term = np.zeros(Pm.shape, dtype=np.float64)
+        zoo_term_chl = np.zeros(Pm.shape, dtype=np.float64)
+        for i in range(Pm.shape[0]):
+            for j in range(Pm.shape[1]):
+                for k in range(Pm.shape[2]):
+                    if Pcont[j, k] != 0:
+                        zoo_term[i, j, k] = (g * t_dep[j, k] * Zm[j, k] *holling_2[j, k] * Pm[i, j, k] /Pcont[j, k])
+                        zoo_term_chl[i, j, k]= (g * t_dep[j, k] * Zm[j, k]*(106/16)*12.011*holling_2[j, k])
         ds=Pcont/(tau*Kc)+d*t_dep
-        gr = dt_bio*(gr_mat-ds) # phyto growth
-        gr_z = dt_bio*(c_z*g*t_dep*holling_2-d_z*t_dep-d_z2*t_dep*Zm)# zoo growth
-        gr_chl= dt_bio*gr_mat #obsolete
-        d_chl = dt_bio*ds #obsolete
-        zoo_mort=zoo_term*dt_bio # zoop mortality
+        gr = dt_bio*(gr_mat-ds)
+        gr_z = dt_bio*(c_z*g*t_dep*holling_2-d_z*t_dep-d_z2*t_dep*Zm)
+        gr_chl= gr_mat
+        d_chl = ds 
+        zoo_mort=zoo_term*dt_bio
+        zoo_mort_chl=zoo_term_chl 
     else:
+
         ds=d*t_dep+Pcont/(tau*Kc)
         gr = dt_bio*(gr_mat-ds)
-        gr_z =0
-        gr_chl= dt_bio*gr_mat
-        d_chl = dt_bio*ds
-        zoo_mort=0*ds
-    return gr, gr_z, gr_chl, d_chl, zoo_mort
+        gr_z = np.zeros(Pcont.shape, dtype=np.float64)
+        gr_chl= gr_mat
+        d_chl = ds
+        zoo_mort = np.zeros(Pm.shape, dtype=np.float64)
+        zoo_mort_chl=np.zeros(Pm.shape, dtype=np.float64)
+    return gr, gr_z, gr_chl, d_chl, zoo_mort, zoo_mort_chl
 
 if __name__ == '__main__':
     num_exp=str(sys.argv[1])
@@ -167,14 +206,30 @@ if __name__ == '__main__':
     CC=str(sys.argv[12])
     GT=str(sys.argv[13])
     GR=str(sys.argv[14])
-    vref=str(sys.argv[15])
-    nytraj=str(sys.argv[16])
+    dz2=str(sys.argv[15])
+    vref=str(sys.argv[16])
+    t_type=str(sys.argv[17])
+    binit=str(sys.argv[18])
+    offset=str(sys.argv[19])
+    
     n_years=int(ny)
 
     Qz=Q_grazer(10)
-    suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_vref'+vref+'_'+nytraj+'_euler.txt'
-    suffix = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_vref'+vref+'_'+nytraj+'_euler'
+    suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_euler.txt'
+    suffix = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_euler'
     
+    if binit!='0.1' and offset=='0':
+        suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_init-'+binit+'_euler.txt'
+        suffix = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_init-'+binit+'_euler'
+    if binit!='0.1' and offset!='0':
+        suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_init-'+binit+'_offset-'+offset+'_euler.txt'
+        suffix = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_init-'+binit+'_offset-'+offset+'_euler'
+    if binit=='0.1' and offset!='0':
+        suffix_txt = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_offset-'+offset+'_euler.txt'
+        suffix = num_exp+'_'+season+'_'+field+'_'+nut_field+"_"+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+t_type+'_offset-'+offset+'_euler'
+    
+
+
     umax=0.15
     umax0=0.15
     wx=1/5.e6
@@ -278,6 +333,7 @@ if __name__ == '__main__':
         u=np.array(u)
         u=np.reshape(u, (125,145))
         u=np.fliplr(u)
+        #print(u.shape)
         Temp_mat[:,:,t]=u+abs_zero
     # Load nutrients
     Nut_mat=np.zeros((lon.size,lat.size,365))
@@ -288,7 +344,7 @@ if __name__ == '__main__':
         u=np.array(u)
         u=np.reshape(u, (125,145))
         u=np.fliplr(u)
-        Nut_mat[:,:,t]=u 
+        Nut_mat[:,:,t]=u
     # Load MLD
     MLD_mat=np.zeros((lon.size,lat.size,365))
     for t in range(365):
@@ -300,10 +356,11 @@ if __name__ == '__main__':
         u=np.fliplr(u)
         MLD_mat[:,:,t]=u
 
-    #initialization
+    n_species_tot=400
     e_w=0.03
     e_p=0.04
     alpha_l=0.1
+
     tauT = 0.8
     bT=4
     AT=4000
@@ -313,26 +370,24 @@ if __name__ == '__main__':
     g = float(GR)
     print(g)
     d_z = 0.067
-    d_z2 = 1.5
+    d_z2 = float(dz2)
     c_z= 0.3
     kz = 0.226
     Kc=1
-    theta_max=0.04
+    theta_max=0.08
     dt_bio=1/24
 
     Topt=20+abs_zero
 
-    n_species_tot=400
     # Phytoplankton matrix initialisation
-    mu_max=load_vector('../simulations_IBM/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
-    Ncs=load_vector('../simulations_IBM/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
-    Topts=load_vector('../simulations_IBM/Topts_'+num_exp+'.txt', sep=' ')
-    Qps=load_vector('../simulations_IBM/Qps_'+num_exp+'.txt', sep=' ')
+    mu_max=load_vector('../simulations_12/mumax_dutkiewicz_'+num_exp+'.txt', sep=' ')
+    Ncs=load_vector('../simulations_12/Nc_dutkiewicz_'+num_exp+'.txt', sep=' ')
+    Topts=load_vector('../simulations_12/Topts_'+num_exp+'.txt', sep=' ')
+    Qps=load_vector('../simulations_12/Qps_'+num_exp+'.txt', sep=' ')
     gtypes=['2', '3', '4', '5', '6']
     if GT in gtypes:
         Qps.append(0)
 
-    # matrices of mu_max, Ncs, Topt and Qps
     mu_max_mat=np.array([mu*np.ones((lon.size, lat.size)) for mu in mu_max])
     Nc_mat=np.array([Nc*np.ones((lon.size, lat.size)) for Nc in Ncs])
     Topt_mat=np.array([To*np.ones((lon.size, lat.size)) for To in Topts])
@@ -341,10 +396,8 @@ if __name__ == '__main__':
     Qps_mat[:,:,0]=0
     Qps_mat[:,lon.size+1,:]=0
     Qps_mat[:,:,lat.size+1]=0
-    # death threshold matrix
     tdeath_mat=Qps_mat/volume_reference
 
-    # initial conditions
     if GT in gtypes:
         P0= np.zeros((n_species_tot+1,lon.size+2,lat.size+2), dtype=np.float32)
         tot_s=n_species_tot+1
@@ -358,47 +411,51 @@ if __name__ == '__main__':
         for i in range(1,lon.size+1):
             for j in range(1,lat.size+1):
                 if k < n_species_tot:
-                    P0[k,i,j]=0.1/n_species_tot # initial biomass
-                    CHL0[k,i,j]=theta_max*(106/16)*12.011*0.1/n_species_tot # initial chl (obsolete)
+                    P0[k,i,j]=float(binit)/n_species_tot
+                    CHL0[k,i,j]=theta_max*(106.0/16.0)*12.011*float(binit)/n_species_tot
                 elif k==n_species_tot and GT in gtypes:
-                    P0[k,i,j]=c_z*0.1 # zooplankton
+                    P0[k,i,j]=c_z*float(binit) # zooplankton
     diff=field.split('K')
     diff=int(diff[1])
     dt_save = 4
+    dt_phy = 24
     n_step_save = 365/dt_bio*(n_years-1)
     step_save = int(dt_save/dt_bio)
     start_save=mt.floor(n_step_save)
     print(start_save)
     print(step_save)
     n_step=round(365*86400*n_years/dt)-1
-    follow_B=[]#total biomass
+    follow_B=[]
     if GT in gtypes:
         follow_Z=[]
         follow_Z_n=[]
         follow_Z_s=[]
-    follow_B_species=[[] for j in range(n_species_tot)]#follow species biomass mean
-    follow_B_species_n=[[] for j in range(n_species_tot)]#follow species biomass north
-    follow_B_species_s=[[] for j in range(n_species_tot)]#follow species biomass south
-
+    follow_B_species=[[] for j in range(n_species_tot)]
+    follow_B_species_n=[[] for j in range(n_species_tot)]
+    follow_B_species_s=[[] for j in range(n_species_tot)]
     print(round(365*86400*n_years/dt)-1)
     
 
     step_save_f=1000
-
-    # Main loop
-    for t in range(n_step):
-        ti=time()
+    t1=0+int(offset)*24
+    nlon, nlat =lon.size, lat.size
+    
+    deaths_day = np.zeros((nlon, nlat), dtype=np.int32)
+   
+    print(Rad_mat[1:(nlon+1),1:(nlat+1),1], flush=True)
+    for t in range(t1, n_step):
+        ti=time.perf_counter()
         day=round((t*dt/86400)%364)
-        if t==0:
+        if t==t1:
             P=P0
             CHL=CHL0
-        # fill follow vectors
+        
         Btot=sum(sum(sum(P[0:(n_species_tot),:,:])))
         follow_B.append(Btot)
         if GT in gtypes:
             Ztot=sum(sum(P[n_species_tot,:,:]))
-            Ztot_s=sum(sum(P[n_species_tot,:,int((lat.size-1)/2):(lat.size+1)]))
-            Ztot_n=sum(sum(P[n_species_tot,:,1:int((lat.size-1)/2)]))
+            Ztot_s=sum(sum(P[n_species_tot,:,int((nlat-1)/2):(nlat+1)]))
+            Ztot_n=sum(sum(P[n_species_tot,:,1:int((nlat-1)/2)]))
             follow_Z.append(Ztot)
             follow_Z_n.append(Ztot_n)
             follow_Z_s.append(Ztot_s)
@@ -406,62 +463,104 @@ if __name__ == '__main__':
 
         for ids in range(n_species_tot):
             Btots=sum(sum(P[ids,:,:]))
-            Btots_s=sum(sum(P[ids,:,int((lat.size-1)/2):(lat.size+1)]))
-            Btots_n=sum(sum(P[ids,:,1:int((lat.size-1)/2)]))
+            Btots_s=sum(sum(P[ids,:,int((nlat-1)/2):(nlat+1)]))
+            Btots_n=sum(sum(P[ids,:,1:int((nlat-1)/2)]))
             follow_B_species[ids].append(Btots)
             follow_B_species_n[ids].append(Btots_n)
             follow_B_species_s[ids].append(Btots_s)
 
-        # save spcies matrices
+
         if t%step_save==1 and t>start_save:
-            P1=P[0:(n_species_tot),1:(lon.size+1),1:(lat.size+1)].reshape((n_species_tot, (lat.size)*(lon.size)))
+            P1=P[0:(n_species_tot),1:(nlon+1),1:(nlat+1)].reshape((n_species_tot, (nlat)*(nlon)))
             write_matrix(P1, "species_matrices/spec_mat_"+str(t)+"_"+suffix+".txt", sep=' ', inc='w')
-            CHL1=CHL[0:(n_species_tot),1:(lon.size+1),1:(lat.size+1)].reshape((n_species_tot,(lat.size)*(lon.size)))
+            CHL1=CHL[0:(n_species_tot),1:(nlon+1),1:(nlat+1)].reshape((n_species_tot,(nlat)*(nlon)))
             write_matrix(CHL1 ,"chl_matrices/chl_mat_"+str(t)+"_"+suffix+".txt", sep=' ', inc='w')
+            CHL_sum = np.sum(CHL[0:n_species_tot, 1:(nlon+1), 1:(nlat+1)], axis=0)
+            write_matrix(CHL_sum,"chl_matrices/chl_sum_"+str(t)+"_"+suffix+".txt",sep=' ',inc='w') 
             if GT in gtypes:
-                Z1=P[n_species_tot,1:(lon.size+1),1:(lat.size+1)].reshape(((lat.size)*(lon.size)))
+                Z1=P[n_species_tot,1:(nlon+1),1:(nlat+1)].reshape(((nlat)*(nlon)))
                 write_vector(Z1 ,"zoop_matrices/zoop_mat_"+str(t)+"_"+suffix+".txt", sep=' ', inc='w')
 
-        # environment
+
         Temp_mt=Temp_mat[:,:,day]
         MLD_mt=MLD_mat[:,:,day]
         Nut_mt=Nut_mat[:,:,day]
-        Rad_mt=Rad_mat[1:(lon.size+1),1:(lat.size+1),day]
-        SSD_mt=SSD_mat[1:(lon.size+1),1:(lat.size+1),day]
+        Rad_mt=Rad_mat[1:(nlon+1),1:(nlat+1),day]
+        SSD_mt=SSD_mat[1:(nlon+1),1:(nlat+1),day]
     
         # current mat
-        Pmt=P[0:n_species_tot,1:(lon.size+1),1:(lat.size+1)]
-        Chlmt=CHL[0:n_species_tot,1:(lon.size+1),1:(lat.size+1)]
+        Pmt=P[0:n_species_tot,1:(nlon+1),1:(nlat+1)]
+        Chlmt=CHL[0:n_species_tot,1:(nlon+1),1:(nlat+1)]
         if GT in gtypes:
-          Zmt=P[n_species_tot,1:(lon.size+1),1:(lat.size+1)]
+          Zmt=P[n_species_tot,1:(nlon+1),1:(nlat+1)]
     
         # calculate growth rates
         if GT=='0':
             Zmt=0
-        gr, gr_z, gr_chl, d_chl, z_mort=growth(Pmt,Zmt, Nut_mt, Temp_mt, SSD_mt, Rad_mt, MLD_mt, GT, gtypes)
+        gr, gr_z, gr_chl, d_chl, z_mort, z_mort_chl=growth(Pmt,Zmt, Nut_mt, Temp_mt, SSD_mt, Rad_mt, MLD_mt, GT, gtypes, dt_bio)
 
-        # phyto update
-        P[0:n_species_tot,1:(lon.size+1),1:(lat.size+1)]=Pmt+gr*Pmt-z_mort
+        inc_CHL = calc_chl(gr_chl, d_chl, z_mort_chl, Pmt, Chlmt,alpha_l, Rad_mt, theta_max, dt_bio)
 
-        # zoop update
-        if GT in gtypes:
-            P[n_species_tot,1:(lon.size+1),1:(lat.size+1)]=Zmt+gr_z*Zmt
+        # growth
+        P[0:n_species_tot,1:(nlon+1),1:(nlat+1)]=Pmt+gr*Pmt-z_mort
+        CHL[0:n_species_tot,1:(nlon+1),1:(nlat+1)]=Chlmt+inc_CHL
         
-        with open('test.txt', 'a') as f:
-            f.write(str(follow_B[t]))
-            f.write(' ')
-
+        
+        if GT in gtypes:
+            P[n_species_tot,1:(nlon+1),1:(nlat+1)]=Zmt+gr_z*Zmt
 
         # phyto and zoo advection and difussion
-        P=advection(M=P, V=Vf, U=Uf, size=tot_s)
-
-        # death (threshold dependent)
-        P[P<tdeath_mat]=0
-        P[np.isnan(P)]=0
+        if t_type=='0':
+            P = advection(M=P,V=Vf,U=Uf,day=day,diff=diff,dt=dt,dx=dx,dy=dy,nlon=nlon, nlat=nlat) 
+            CHL = advection(M=CHL,V=Vf,U=Uf,day=day,diff=diff,dt=dt,dx=dx,dy=dy,nlon=nlon, nlat=nlat)
+        elif t_type=='1':
+            if t%dt_phy==0 and t!=0:
+                for jo in range(dt_phy):
+                    P = advection(M=P,V=Vf,U=Uf,day=day,diff=diff,dt=dt,dx=dx,dy=dy,nlon=nlon, nlat=nlat)
+                    CHL = advection(M=CHL,V=Vf,U=Uf,day=day,diff=diff,dt=dt,dx=dx,dy=dy,nlon=nlon, nlat=nlat)
         
-        t2=time()
 
-    # write follow vectors at the end of the simulation
+        if t>=start_save:
+            P_int = P[0:n_species_tot, 1:nlon+1, 1:nlat+1]
+            tdeath_mat_int=tdeath_mat[0:n_species_tot, 1:nlon+1, 1:nlat+1]
+            
+            n_below_tdeath = np.sum((P_int > 0) & (P_int < tdeath_mat_int),axis=0)
+
+            deaths_day += n_below_tdeath
+
+            if (t - start_save + 1) % 24 == 0:
+                day = (t - start_save) // 24
+                write_matrix(deaths_day,"death_matrices/death_mat_" + str(day) + "_" + suffix + ".txt",sep=' ',inc='w')
+
+                deaths_day[:] = 0
+        
+        CHL[P[0:n_species_tot,:,:]<tdeath_mat[0:n_species_tot,:,:]]=0
+        P[P<tdeath_mat]=0
+        P[~np.isfinite(P)]=0
+        CHL[~np.isfinite(CHL)]=0
+
+       
+        elapsed0 = time.perf_counter() - ti
+        if t % 100 == 0:
+            nnan=np.sum(np.isnan(CHL))
+            nso=np.sum(CHL>0)
+            if t==0:
+                with open("times_"+suffix_txt, "w") as file:
+                    file.write(f"{t} {elapsed0}\n")
+                with open("nan_chl_"+suffix_txt, "w") as file:
+                    file.write(str(nnan))
+                    file.write(' ')
+                    file.write(str(nso))
+                    file.write("\n")
+            else:
+                with open("times_"+suffix_txt, "a") as file:
+                    file.write(f"{t} {elapsed0}\n")
+                with open("nan_chl_"+suffix_txt, "a") as file:
+                    file.write(str(nnan))
+                    file.write(' ')
+                    file.write(str(nso))
+                    file.write("\n")
+
     write_vector(follow_B, 'follow_B_'+suffix_txt, sep=' ', inc='w')
     if GT in gtypes:
         write_vector(follow_Z, 'follow_Z_'+suffix_txt, sep=' ', inc='w')
