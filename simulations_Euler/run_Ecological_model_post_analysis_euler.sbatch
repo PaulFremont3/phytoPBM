@@ -1,14 +1,13 @@
 #!/bin/bash
 #SBATCH -J Ecological_model_post_analysis_euler                           # Job name
 #SBATCH -N1 --ntasks-per-node=1                 # Number of nodes and cores per node required
-#SBATCH --mem-per-cpu=6G                        # Memory per core
+#SBATCH --mem-per-cpu=10G                        # Memory per core
 #SBATCH  --time=00:30:00                        # Duration of the job (Ex: 10 mins)
 #SBATCH -o run_Ecological_model_post_analysis_euler-%j.out                        # Combined output and error messages file
 #SBATCH --mail-type=BEGIN,END,FAIL              # Mail preferences
-#SBATCH --mail-user=pfremont@umd.edu       # E-mail address for notifications
 
  
-python Ecological_model_post_analysis_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17}
+python Ecological_model_post_analysis_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20}
 
 # $1 seed;
 # $2 seasonality;
@@ -24,8 +23,10 @@ python Ecological_model_post_analysis_euler.py $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} 
 # $12 0:carrying capacity=N or 1:carrying capacity corrected ;
 # $13 Grazing type;0= no grazing, 1=phytoplankton approximation; 2=generalist grazer
 # $14 grazing rate
-# $15 Vref
-# $16 number of years trajectories have been computed
+# $15 dz2
+# $16 Vref
+# $17 transport integration type 0: with bio, 1: 24 step every day after bio
 
-# $17 year to plot
-
+# $18 year to plot
+# $19 init
+# $20 offset
