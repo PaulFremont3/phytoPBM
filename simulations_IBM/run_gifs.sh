@@ -1,3 +1,3 @@
-sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 170000 10 1 5 9.8 10 1.0 9 10 3.04 0 0
-sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 500000 10 1 5 9.8 1 1.0 9 10 3.04 0 0
-sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 200000 10 1 5 9.8 100 1.0 9 10 3.04 0 0
+sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2500000 10 1 5 1.0 0.45 1 1.0 9 10 3.04 0 0
+sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 2750000 10 1 5 1.0 0.45 10 1.0 9 10 3.04 0 0
+sbatch run_make_gif.sbatch 5 _woa18 _na_eddies_K1000 _log_phi_na2_eddies_max2_min-005 _na2_woa18 1 1 1 100 3000000 10 1 5 1.0 0.45 100 1.0 9 10 3.04 0 0
