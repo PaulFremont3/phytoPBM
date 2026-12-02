@@ -147,12 +147,12 @@ print(Vrs)
 print(m0s)
 print(trspts)
 
-files_euler=c(paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
-	      paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''),
-	      paste('../simulations_euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
-files_stats_euler=c(paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
-		    paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''), 
-		    paste('../simulations_euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
+files_euler=c(paste('../simulations_Euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
+	      paste('../simulations_Euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''),
+	      paste('../simulations_Euler/n_survivors_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
+files_stats_euler=c(paste('../simulations_Euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref100_0_euler.txt', sep=''),
+		    paste('../simulations_Euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref10_0_euler.txt', sep=''), 
+		    paste('../simulations_Euler/mean_stats_5__woa18__na_eddies_K1000__log_phi_na2_eddies_max2_min-005__na2_woa18_1_1_1_100_0_10_1_',gt,'_',gr,'_dz2-0.45_vref1_0_euler.txt', sep=''))
 vrefs_euler=c(100, 10, 1)
 
 n_surv_eulers=NULL
