@@ -29,28 +29,28 @@ ny=str(sys.argv[11])
 CC=str(sys.argv[12])
 GT=str(sys.argv[13])
 GR=str(sys.argv[14])
-vref=str(sys.argv[15])
-nytraj=str(sys.argv[16])
-n_years=str(sys.argv[17])
-n_years_end = str(sys.argv[18])
-offset=float(sys.argv[19])
-pca_gif=float(sys.argv[20])
-add_title=str(sys.argv[21])
+dz2=str(sys.argv[15])
+vref=str(sys.argv[16])
+nytraj=str(sys.argv[17])
+n_years=str(sys.argv[18])
+n_years_end = str(sys.argv[19])
+offset=float(sys.argv[20])
+pca_gif=float(sys.argv[21])
+add_title=str(sys.argv[22])
 n_years0=int(n_years)
 n_years1=int(n_years_end)
 n_steps=365*(n_years1-n_years0)*24-2
-suffix_png='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_vref'+vref+'_'+nytraj+'.png'
-suffix_gif='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_vref'+vref+'_'+nytraj+'.gif'
+suffix_png='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+nytraj+'.png'
+suffix_gif='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+nytraj+'.gif'
 
 if add_title!='0':
-  suffix_gif0='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_vref'+vref+'_'+nytraj+'_'+add_title+'.gif'
+  suffix_gif0='_'+str(num_exp)+"_"+season+'_'+field+'_'+nut_field+'_'+T_field+'_'+light+'_'+SS+'_'+trsp+'_'+n_spe+'_'+m0+'_'+ny+'_'+CC+'_'+GT+'_'+GR+'_dz2-'+dz2+'_vref'+vref+'_'+nytraj+'_'+add_title+'.gif'
 else:
   suffix_gif0=suffix_gif
 
 print(suffix_png)
 def make_gif(prefix, prefix1, suffix_png, suffix_gif, suffix_gif0, n_years0, n_steps, offset):
   filenames = [prefix+str(t/4+offset)+suffix_png for t in range(365*(n_years0)*4 ,365*(n_years0)*4+n_steps,16)]
-  #[prefix+str(t/24+offset)+suffix_png for t in range(365*(n_years0)*24 ,365*(n_years0)*24+n_steps,96)]
   print(filenames[0])
   images = []
   for filename in filenames:
@@ -75,3 +75,4 @@ for i in range(len(list_prefix)):
   pref=list_prefix[i]
   pref1=list_prefix1[i]
   make_gif(pref, pref1, suffix_png,suffix_gif,suffix_gif0, n_years0,n_steps, offset)
+
