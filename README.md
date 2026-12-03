@@ -6,7 +6,7 @@ Frémont *et al.*, *Particle-based representation of phytoplankton modulates eme
 `git clone https://github.com/PaulFremont3/phytoIBM/`
 
 ## Tutorial
-You can either replicate the full study (part 1., ~7 days total) or simply reproduce figures for the reference simulation (part 2) of the PBM and Eulerian model (chosen to be Vref=10L) (1 to 2 hours)
+You can either replicate the full study (part 1., ~7 days total) or simply reproduce figures for the reference simulation (part 2) of the PBM and Eulerian model (chosen to be Vref=1L) (1 to 2 hours)
 
 ### 1. Full study
 Follow the `README.md` files of each folder in the following order:
