@@ -19,6 +19,6 @@ Follow the `README.md` files of each folder in the following order:
 #### 1.7. Model comparison: point 4.1 to 6.1 of `simulations_PBM/`, then points 3.1 and 4.1 of `simulations_Euler/` finally point 7.1 and 8.1 of `simulations_PBM/`
 
 ### 2. Reference simulation
-#### 2.1. download output data from the reference simulations: 10.5281/zenodo.19672455  
+#### 2.1. download output data from the reference simulations (10.5281/zenodo.19672455) and forcing variables (10.5281/zenodo.24789490)  
 #### 2.2. `simulations_PBM/` point 1.2 to 8.2: reference simulation of the IBM and post analysis
 #### 2.3. `simulations_Euler/` point 1.2 to 5.2: reference simulation of the Euler model and post analysis
