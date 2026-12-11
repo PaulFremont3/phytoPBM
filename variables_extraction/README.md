@@ -4,6 +4,8 @@ R dependencies: matlabl, SDMTools, parallel, ncdf4, ncdf4.helpers, fields, raste
 
 Note: some directories might have to be created (`mkdir`)
 
+Outputs from this directory, necessary to run simulations, are made available from the Zenodo archive `https://doi.org/10.5281/zenodo.24789490`
+
 ## 1. Interpolate MLD data to the custom grid (mld data file is provided)
 run `sbatch run_MLD_extraction.sbatch`  
 Outputs: `MLD_na_*day*.txt`
