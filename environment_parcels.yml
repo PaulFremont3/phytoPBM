@@ -1,0 +1,15 @@
+name: parcels_phytoPBM
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.18
+  - parcels=3.1.2
+  - numpy=1.25.2
+  - scipy=1.15.2
+  - xarray=2025.6.1
+  - netcdf4=1.7.2
+  - matplotlib=3.10.3
+  - pytest=8.4.1
+  - pip
+  - pip:
+      - ppft==1.7.7
