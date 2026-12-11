@@ -1,7 +1,7 @@
 In this folder, you can pre-generate trajectories of the IBM model. Note that this require a large amount of storage (~ 3 TB).
 
-python dependencies: parcels and dependencies (https://github.com/Parcels-code/Parcels), argparse, numpy, math, pytest, datetime, os, unittest, netCDF4, ppft, operator, random, time, matplotlib, pickle, sys, xarray, shutil
-enviornment: environment_parcels.yml (in the main folder)
+python dependencies: parcels and dependencies (https://github.com/Parcels-code/Parcels), argparse, numpy, math, pytest, datetime, os, unittest, netCDF4, ppft, operator, random, time, matplotlib, pickle, sys, xarray, shutil  
+environment: environment_parcels.yml (in the main folder)
 
 ## 1. Generate velocity field, sunshine duration (ssd), radiation and eddies nutrients fields
 - Run `python double_gyre_na_new.py`  
