@@ -4,7 +4,7 @@ Frémont *et al.*, *Particle-based representation of phytoplankton modulates eme
 
 python dependencies: environment.yml
 
-environmental forcings: Zenodo archive `https://doi.org/10.5281/zenodo.24789490`
+environmental forcings: Zenodo archive `https://doi.org/10.5281/zenodo.24789490`  
 reference simulations outputs: Zenodo archive `https://doi.org/10.5281/zenodo.19672455`
 
 ## Download
