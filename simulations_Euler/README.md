@@ -4,7 +4,7 @@ c++ dependencies: gcc/11.3.0, netcdf-cxx/gcc/11.3.0/, openmpi/gcc/11.3.0/zen2/, 
 
 For each point below, the tutorial describes first the procedure for 
 - running the full analysis (in this case you need to run all the simualtions to have all outputs)
-- a single reference simulation example for which the data is provided in the zenodo archive
+- a single reference simulation example for which the data is provided in the zenodo archive (`https://doi.org/10.5281/zenodo.19672455`)
 
 ## 1. run simulations
 - create necessary directories for outputs: `mkdir biomass/  chl_matrices/  follow_B/  follow_Z/  im_seq/ richness_im/  shannon/  sigma/  species_matrices/  zoop_matrices/`
