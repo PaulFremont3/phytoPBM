@@ -1,6 +1,6 @@
 This repository contains all code and data needed to reproduce the figures and tables in the paper:
 
-Frémont *et al.*, *Particle-based representation of phytoplankton modulates emergent coexistence and biogeography in a model ocean*. preprint: https://www.biorxiv.org/content/10.64898/2026.10.30.763182v1
+Frémont *et al.*, *Particle-based representation of phytoplankton modulates emergent coexistence and biogeography in a model ocean*. preprint: https://www.biorxiv.org/content/10.64898/2026.10.30.763182v2
 
 python dependencies: environment.yml
 
